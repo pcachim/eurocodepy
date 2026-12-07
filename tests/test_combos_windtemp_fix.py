@@ -86,10 +86,56 @@ def test_sls_fr_alternates_leading_variable():
         "no SLS-FR combo with W leading (psi1 = 0.2)"
 
 
+def _variables(combos):
+    """The temperature and wind cases of each combination."""
+    return [set(c.factors) & {"W", "TV", "TI"} for c in combos.values()]
+
+
+def _add_temperatures(loads):
+    for name in ("TV", "TI"):
+        loads.add(Load(name, LoadType.TEMPERATURE, 0.0, 1.5, 0.6, 0.5, 0.0))
+    return loads
+
+
+def test_temperature_without_wind():
+    """Each temperature case is combined, alone, and some combos have none."""
+    loads = _add_temperatures(_loads_GQ())
+    for combos in (loads.get_ULS_combos(), loads.get_SLS_combos()):
+        groups = _variables(combos)
+        assert {"TV"} in groups
+        assert {"TI"} in groups
+        assert set() in groups
+        assert not any({"TV", "TI"} <= g for g in groups)
+
+
+def test_temperature_with_wind_is_optional():
+    """With wind, combos exist both with and without temperature."""
+    loads = _add_temperatures(_loads_GQW())
+    for combos in (loads.get_ULS_combos(), loads.get_SLS_combos()):
+        groups = _variables(combos)
+        assert {"W", "TV"} in groups
+        assert {"W", "TI"} in groups
+        assert {"W"} in groups
+        assert not any({"TV", "TI"} <= g for g in groups)
+
+
+def test_snow_cases_are_alternatives():
+    """Two snow arrangements are never summed; each is combined."""
+    loads = _loads_GQW()
+    for name in ("S1", "S2"):
+        loads.add(Load(name, LoadType.SNOW, 0.0, 1.5, 0.5, 0.2, 0.0))
+    for combos in (loads.get_ULS_combos(), loads.get_SLS_combos()):
+        assert any("S1" in c.factors for c in combos.values())
+        assert any("S2" in c.factors for c in combos.values())
+        assert not any({"S1", "S2"} <= set(c.factors) for c in combos.values())
+
+
 if __name__ == "__main__":
     test_uls_with_no_wind_or_temperature()
     test_sls_with_no_wind_or_temperature()
     test_wind_still_included_when_present()
     test_sls_k_alternates_leading_variable()
     test_sls_fr_alternates_leading_variable()
+    test_temperature_without_wind()
+    test_temperature_with_wind_is_optional()
     print("OK — all combo-fix checks passed")

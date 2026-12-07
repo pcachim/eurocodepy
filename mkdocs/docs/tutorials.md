@@ -5,10 +5,10 @@ Each tutorial is self-contained — copy, paste, and run.
 
 ---
 
-## Tutorial 1 — Concrete beam bending check (EN 1992)
+## Tutorial 1 — Concrete and reinforcement (EN 1992)
 
-This tutorial shows how to define concrete and reinforcement materials, then
-check the bending resistance of a rectangular section.
+This tutorial shows how to define concrete and reinforcement materials, in the
+first and in the second generation of EN 1992-1-1.
 
 ```python
 import eurocodepy as ec
@@ -22,28 +22,10 @@ print(f"fcd  = {concrete.fcd:.2f} MPa")   # design value (fck / γc)
 print(f"fyk  = {reinf.fyk} MPa")
 print(f"fyd  = {reinf.fyd:.2f} MPa")      # design value (fyk / γs)
 
-# 2. Section geometry
-b   = 300   # width [mm]
-h   = 500   # total depth [mm]
-c   = 30    # nominal cover [mm]
-phi = 16    # bar diameter [mm]
-n   = 4     # number of bars
-
-d   = h - c - phi / 2   # effective depth [mm]
-As  = n * 3.14159 * (phi / 2) ** 2   # reinforcement area [mm²]
-print(f"d    = {d:.1f} mm")
-print(f"As   = {As:.1f} mm²")
-
-# 3. Calculate design bending resistance (simplified rectangular stress block)
-Mrd, eps_s, x = ec.ec2.calc_mrd(b / 1000, d / 1000, As / 100, concrete.fcd, reinf.fyd)   # m, cm²
-print(f"MRd  = {Mrd:.1f} kNm")
-
-# 4. The same section with the second-generation code (EN 1992-1-1:2023)
+# 2. The same materials with the second-generation code (EN 1992-1-1:2023)
 concrete23 = ec.ec2.get_concrete('C30/37', edition='2023')   # fcd = η_cc·k_tc·fck/γc, Eq. 5.3
 reinf23 = ec.ec2.Reinforcement('B500B', edition='2023')
 print(f"fcd (2023) = {concrete23.fcd:.2f} MPa,  fyd (2023) = {reinf23.fyd:.2f} MPa")
-Mrd23, eps_s, x = ec.ec2.calc_mrd(b / 1000, d / 1000, As / 100, concrete23.fcd, reinf23.fyd)
-print(f"MRd (2023) = {Mrd23:.1f} kNm")
 
 # For fck > 40 MPa the 2023 design strength is reduced by η_cc, and k_tc depends on the loading
 c50 = ec.ec2.get_concrete('C50/60', edition='2023', loading='other')
@@ -122,7 +104,7 @@ print(sum(f * values[k] for k, (_, f) in combo.factors.items()))
 
 ---
 
-## Tutorial 4 — Timber bending check (EN 1995)
+## Tutorial 4 — Timber design strength (EN 1995)
 
 This tutorial gets the design bending strength of a solid timber member from its strength class, the
 service class and the load duration.
@@ -154,14 +136,11 @@ print(timber.design_values(ServiceClass.SC1, LoadDuration.MediumDuration)["fmd"]
 
 ---
 
-## Tutorial 5 — Steel section and bearing capacity (EN 1993 / EN 1997)
+## Tutorial 5 — Steel grade and section (EN 1993)
 
-A rolled I section is checked under bending and shear (EN 1993-1-1) and the bearing resistance of a
-shallow foundation is computed (EN 1997-1). Profile properties are in cm, the bearing function takes
-angles in radians.
+The properties of a steel grade and of a rolled I section (EN 1993-1-1). Profile properties are in cm.
 
 ```python
-import numpy as np
 import eurocodepy as ec
 
 # Steel section (catalogue units: cm, cm², cm⁴)
@@ -172,56 +151,4 @@ print(f"fy   = {steel.fyk} MPa")
 print(f"A    = {profile.A} cm²")
 print(f"Iy   = {profile.Iy:.0f} cm⁴")
 
-# Section check under MEd = 100 kNm and VEd = 80 kN
-check = ec.ec3.section_check_profile(
-    profile, steel.fyk, ec.ec3.SectionForces(my_ed=100.0, vz_ed=80.0))
-print(f"utilization = {check.utilization:.2f}")
-
-# Shallow foundation bearing capacity (EN 1997): angles in radians
-phi = np.radians(30.0)
-R = ec.ec7.bearing_resistance(
-    Bx=1.5, By=2.0, Hx=20.0, Hy=0.0, N=200.0,    # m, kN
-    phi=phi, gamma=18.0, q=0.8 * 18.0, c=0.0,
-)
-print(f"Rd   = {R:.1f}")
 ```
-
----
-
-## Tutorial 6 — Slab or shell with shear: sandwich model, 2004 and 2023
-
-A 200 mm slab-shell with membrane forces, bending, torsion and out-of-plane shear is designed with the
-sandwich model of EN 1992-2 Annex LL (2004) and of EN 1992-1-1:2023, Annex G. Forces are per metre
-(kN/m, kNm/m), lengths in m and strengths in MPa.
-
-```python
-from eurocodepy.ec2 import uls, uls2023
-
-forces = dict(n_xx=100.0, n_yy=50.0, n_xy=20.0,         # membrane [kN/m]
-              m_xx=20.0, m_yy=10.0, m_xy=5.0,           # bending and torsion [kNm/m]
-              v_x=250.0, v_y=80.0)                      # out-of-plane shear [kN/m]
-section = dict(fck=30.0, fyk=500.0, thickness=0.20, cover=0.04)
-
-r04 = uls.eurocode2_shell_check(uls.ShellInput(**forces, **section))
-r23 = uls2023.eurocode2_shell_check(uls2023.ShellInput(**forces, **section))
-
-for name, r in (("2004", r04), ("2023", r23)):
-    areas = [r.asx_bot, r.asy_bot, r.asx_top, r.asy_top]
-    print(name, [f"{a * 1e4:.2f}" for a in areas], "cm²/m;",
-          f"stirrups {r.asw_s * 1e4:.2f} cm²/m²;", "crushing:", r.crushing)
-```
-
-The four areas are the bars of the bottom and top faces in each direction; `asw_s` is the shear
-reinforcement. Faces without tension give zero: no minimum reinforcement is added.
-
-```python
-# What each edition checked
-r04.details["cracked"]          # LL (107): is the element cracked? (an uncracked one is not designed)
-r04.details["shear"]["mode"]    # inner layer of Annex LL, with the chord force added to the outer layers
-r23.details["method"]           # 'sandwich' (G.4(1)); 'optimum' (Tables G.2/G.3) when only moments act
-r23.details["shear"]["tau_ed"], r23.details["shear"]["tau_rdc"]    # clause 8.2
-```
-
-Where the strut limits differ (`ν`, `fcd`) is where the editions part: try `fck=60.0`, or ask 2004 for the
-refined EN 1992-2 6.109 limit with `strut_model="6.109"`. See
-[Membranes, slabs and shells](modules/ec2/shells.md) for the clauses.

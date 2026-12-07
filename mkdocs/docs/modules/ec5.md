@@ -3,11 +3,10 @@
 ## Overview
 
 The `ec5` module provides tools for the design of timber structures according to
-EN 1995-1-1: material classes, modification factors, ULS checks and floor vibration. The ULS checks
-exist for the 2004 edition (`ec5.uls`) and for the second generation (`ec5.uls2025`, EN 1995-1-1:2025,
-clause 8); both have the same functions and can be swapped.
+EN 1995-1-1: material classes, modification factors and design values, for the 2004 edition and for
+the second generation (EN 1995-1-1:2025).
 
-Units: forces in kN, moments in kNm, section dimensions in m, **effective lengths in mm**, strengths in MPa.
+Strengths and moduli are in MPa.
 
 ---
 
@@ -72,72 +71,9 @@ values = GetTimberDesignValues(t, loads.get_ULS_combos().values(), ServiceClass.
 
 ---
 
-## ULS checks — `ec5.uls`
-
-### Section check (N, My, Mz, Vy, Vz, T)
-
-```python
-from eurocodepy.ec5.materials import SolidTimber, ServiceClass, LoadDuration
-from eurocodepy.ec5.uls import TimberSectionInput, TimberForces, eurocode5_section_check
-from eurocodepy.utils import RectangularCrossSection
-
-section = RectangularCrossSection(0.10, 0.20)                       # b, h [m]
-inp = TimberSectionInput(section, SolidTimber("C24"), ServiceClass.SC1, LoadDuration.MediumDuration,
-                         l_0y=3000.0, l_0z=3000.0, l_0m=3000.0)     # effective lengths [mm]
-r = eurocode5_section_check(inp, TimberForces(n_ed=-20.0, my_ed=5.0, vz_ed=8.0))   # n_ed < 0: compression
-r.utilization, r.passed
-r.util_bending_axial, r.util_shear, r.util_torsion
-r.k_c, r.k_m
-```
-
-### Single checks
-
-```python
-from eurocodepy.ec5.uls import calc_k_c, calc_k_m, calc_k_red, calc_mcr
-
-kc_y, kc_z = calc_k_c(3000.0, 3000.0, section, SolidTimber("C24"))   # column instability, §6.3.2
-km = calc_k_m(3000.0, section, SolidTimber("C24"))                    # lateral-torsional buckling, §6.3.3
-```
-
-`check_bending_with_normal` (bending with axial force, §6.2.3 and §6.2.4) and `check_shear_with_torsion`
-(§6.1.7) are the two parts of the section check and return a dictionary.
-`get_safety_factor("timber")` gives γM for a product (`timber`, `glulam`, `lvl`, `clt`, …).
-
-### Tapered and curved beams
-
-`check_tapered_edge(m_ed, b, h, alpha, tension_on_cut_edge, timber)` (§6.4.2) and
-`check_apex_zone(ApexInput(...), timber)` (§6.4.3) with the factors `calc_k_l`, `calc_k_p`, `calc_k_r`,
-`calc_k_vol`, `calc_k_m_alpha`.
-
-```python
-from eurocodepy.ec5.materials import Glulam
-from eurocodepy.ec5.uls import check_tapered_edge
-
-r = check_tapered_edge(10.0, 0.10, 0.30, 0.10, True, Glulam("GL28h"))   # m_ed, b, h, α [rad]
-r.util
-```
-
----
-
-## SLS checks — `ec5.sls`
-
-### Vibration — `ec5.sls.vibration`
-
-```python
-from eurocodepy.ec5.sls.vibration import floor_freq, vel, vlim, a_from_b, b_from_a
-
-f1 = floor_freq(l=5.0, EI=1.2e5, m=50.0)                          # fundamental frequency [Hz]
-v = vel(f1, b=3.0, l=5.0, m=50.0, EIl=1.2e5, EIt=1.0e3)          # unit impulse velocity response [m/(N·s)]
-a_from_b(100.0), b_from_a(1.0)                                    # Figure 7.2 coefficients a and b
-```
-
-`vlim(f1, b, damp)` is the limit of the velocity response. `ec5.sls.deformation` is a placeholder.
-
----
-
 ## Compliance
 
-Calculations follow EN 1995-1-1:2004+A2:2014 and, in `uls2025`, EN 1995-1-1:2025.
+Values follow EN 1995-1-1:2004+A2:2014 and EN 1995-1-1:2025.
 
 ## Further reading
 

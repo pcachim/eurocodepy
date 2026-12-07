@@ -1,4 +1,4 @@
-from math import log10, log, exp
+from math import log10, log, exp, sqrt
 
 
 # z0 = {"EU": {"0": 0.003, "I": 0.01, "II": 0.05, "III": 0.3, "IV": 1},
@@ -53,7 +53,7 @@ def s_coef(x: float, z: float, H: float, Lu: float, Ld: float = 1000) -> float:
                 1.8133 * z_Le**2 - 1.9115 * z_Le + 1.0124
             )
             B = -0.3056 * z_Le**2 + 1.0212 * z_Le - 1.7637
-            s = A * exp(B * x_Lu)
+            s = A * exp(B * x_Ld)
         elif x_Ld >= 2 or z_Le >= 2:
             s = 0.0
     else:  # orography_type == 'cliff'
@@ -194,13 +194,13 @@ def v_p(z: float, vb: float, z_min: float, z_0: float, cr: float, co: float, k_I
         k_I (float, optional): turbulence intensity factor. Defaults to 1.
 
     Returns:
-        float: peak velocity pressure
+        float: peak velocity [m/s], the one whose pressure 0.5 rho vp^2 is qp(z)
 
     """
     v = cr * co * vb
     zeff = max(z, z_min)
     Iv = k_I / co / log(zeff / z_0)
-    vp = (1.0 + 7 * Iv) * v
+    vp = sqrt(1.0 + 7 * Iv) * v
     return vp
 
 

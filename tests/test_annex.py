@@ -7,9 +7,7 @@ import pytest
 import eurocodepy as ec
 from eurocodepy import annex as annex_mod
 from eurocodepy import dbase
-from eurocodepy.ec2 import Concrete, Prestress, Reinforcement, material_partial_factors, uls2023
-from eurocodepy.ec2.uls2023 import detailing as dt
-from eurocodepy.ec2.uls2023 import shear as sh
+from eurocodepy.ec2 import Concrete, Prestress, Reinforcement, material_partial_factors
 from eurocodepy.national_parameters import seismic_get_params, wind_get_params
 
 XX = {
@@ -46,7 +44,7 @@ def test_builtin_pt_and_unknown_annex():
     assert "PT" in ec.available_annexes()
     a = ec.get_annex("pt")
     assert a["country"] == "PT"
-    assert set(a["loads"]) == {"wind", "seismic", "live"}
+    assert set(a["loads"]) == {"wind", "seismic", "live", "snow", "thermal"}
     a["loads"]["wind"].clear()                                   # a copy
     assert ec.get_annex("PT")["loads"]["wind"]
     with pytest.raises(ValueError, match="Unknown national annex 'ZZ'.*PT"):
@@ -76,7 +74,7 @@ def test_register_validates_and_refuses_duplicates():
     with pytest.raises(ValueError, match="unknown keys"):
         ec.register_annex({"country": "YY", "values": {}})
     with pytest.raises(ValueError, match="loads"):
-        ec.register_annex({"country": "YY", "loads": {"snow": {}}})
+        ec.register_annex({"country": "YY", "loads": {"traffic": {}}})
     with pytest.raises(TypeError, match="overrides"):
         ec.register_annex({"country": "YY",
                            "editions": {"ec2": {"2023": {"overrides": []}}}})
@@ -139,39 +137,6 @@ def test_partial_factors_and_concrete_with_annex(xx):
     assert Concrete.from_fck(30, edition="2023", annex=xx).gamma_c == 1.4
     assert Reinforcement("B500B", edition="2023", annex=xx).gamma_s == 1.1
     assert Prestress("Y1860S7 12.5", edition="2023", annex=xx).gamma_P == 1.1
-
-
-def test_check_inputs_take_the_annex(xx):
-    inp = uls2023.ShearInput.from_partial_factors(
-        "2023", "persistent", annex=xx, b=0.3, d=0.5, fck=60.0, fyk=500.0, as_long=0.0015)
-    assert (inp.gamma_c, inp.gamma_s, inp.gamma_v) == (1.4, 1.1, 1.3)
-    assert inp.annex == "XX"
-    r = uls2023.eurocode2_shear_check(inp, 150.0)
-    assert r.details["f_cd"] == pytest.approx((50 / 60) ** (1 / 3) * 60.0 / 1.4)  # fck_ref = 50
-
-
-def test_shear_check_eta_cc_follows_the_annex(xx):
-    kw = {"b": 0.3, "d": 0.5, "fck": 60.0, "fyk": 500.0, "as_long": 0.0015}
-    rec = uls2023.eurocode2_shear_check(uls2023.ShearInput(**kw), 150.0)
-    pat = uls2023.eurocode2_shear_check(uls2023.ShearInput(annex=xx, **kw), 150.0)
-    assert rec.details["f_cd"] == pytest.approx((40 / 60) ** (1 / 3) * 60 / 1.5)
-    assert pat.details["f_cd"] == pytest.approx((50 / 60) ** (1 / 3) * 60 / 1.5)
-
-
-def test_punch_input_and_interface_and_detailing_with_annex(xx):
-    from eurocodepy.ec2.uls.punch_check import PunchInput
-    p = PunchInput(d=0.25, bx=0.4, fck=30.0, fyk=500.0, edition="2023", annex=xx)
-    assert p.dmax == 16.0
-    assert PunchInput(d=0.25, bx=0.4, fck=30.0, fyk=500.0, edition="2023").dmax == 20.0
-    assert sh.interface_coefficients("rough", annex=xx)["c_v1"] == 0.2
-    assert sh.interface_coefficients("rough")["c_v1"] == 0.15
-    assert sh.calc_tau_rdi(30.0, 1.5, 20.0, "rough", annex=xx) > sh.calc_tau_rdi(
-        30.0, 1.5, 20.0, "rough")
-    assert dt.beam_max_spacings(0.5, annex=xx)["s_l_max"] == pytest.approx(0.35)
-    assert dt.beam_max_spacings(0.5)["s_l_max"] == pytest.approx(0.375)
-    assert dt.column_min_confinement_stress(30.0, annex=xx) == pytest.approx(0.9)
-    assert dt.column_min_confinement_stress(30.0) == pytest.approx(0.6)
-    assert dt.column_min_confinement_stress(30.0, k=0.05, annex=xx) == pytest.approx(1.5)
 
 
 def test_registered_loads_reach_wind_and_the_database(xx):

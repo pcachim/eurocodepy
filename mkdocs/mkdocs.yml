@@ -10,7 +10,6 @@ plugins:
   - gen-files:
       scripts:
       - scripts/gen_ref_pages.py
-      - scripts/gen_clause_map.py
       - scripts/gen_index.py
   - literate-nav:
       nav_file: SUMMARY.md
@@ -24,12 +23,7 @@ nav:
   - explanation.md
   - Modules: 
     - EC1: modules/ec1.md 
-    - EC2:
-      - modules/ec2/index.md
-      - modules/ec2/edition-2004.md
-      - modules/ec2/edition-2023.md
-      - modules/ec2/shells.md
-      - modules/ec2/clauses.md
+    - EC2: modules/ec2.md
     - Editions and National Annexes: modules/editions.md
     - EC3: modules/ec3.md 
     - EC5: modules/ec5.md 

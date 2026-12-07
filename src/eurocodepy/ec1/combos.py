@@ -231,6 +231,19 @@ class Loads(UserDict):
     def __repr__(self) -> str:  # noqa: D105
         return f"LoadCollection({self.data})"
 
+    def _climatic_groups(self) -> list[tuple[str, ...]]:
+        """Wind, temperature and snow cases that may act together in one combination.
+
+        Each case of a kind is an alternative to the others of its kind, never
+        summed with them. Each wind and snow case (none only if there is none of
+        the kind) with each temperature case and with none.
+        """
+        winds = self.find_by_type(LoadType.WIND) or [None]
+        temperatures = [*self.find_by_type(LoadType.TEMPERATURE), None]
+        snows = self.find_by_type(LoadType.SNOW) or [None]
+        return [tuple(x for x in group if x is not None)
+                for group in product(winds, temperatures, snows)]
+
     def get_ULS_combos(self) -> dict:  # noqa: C901, N802, PLR0912
         """Calculate ULS load combinations based on the loads in the collection.
 
@@ -241,22 +254,14 @@ class Loads(UserDict):
         perm_loads = self.find_by_type(LoadType.PERMANENT)
         live_loads = self.find_by_type(LoadType.LIVE)
         other_loads = self.find_by_type(LoadType.OTHER)
-        snow_loads = self.find_by_type(LoadType.SNOW)
         earthquake_loads = self.find_by_type(LoadType.EARTHQUAKE)
-        wind_loads = self.find_by_type(LoadType.WIND)
-        temperature_loads = self.find_by_type(LoadType.TEMPERATURE)
-        wind_temp = list(product(wind_loads, temperature_loads))
-        if len(wind_temp) == 0:
-            # Fall back to wind-only groups; if there are no wind loads either,
-            # keep a single empty group so live/snow/other variable loads are
-            # still combined (otherwise no combinations are generated at all).
-            wind_temp = [{w} for w in wind_loads] or [set()]
+        climatic = self._climatic_groups()
 
         combinations = {}
 
         # Variable loads combinations
-        for item in wind_temp:
-            variable_loads = list(chain(live_loads, item, snow_loads, other_loads))
+        for item in climatic:
+            variable_loads = list(chain(live_loads, item, other_loads))
 
             for j, name in enumerate(variable_loads):  # noqa: B007
                 combo = LoadCombination(
@@ -284,8 +289,8 @@ class Loads(UserDict):
                     combinations[combo.name] = combo
 
         # Seismic loads combinations
-        for item in wind_temp:
-            variable_loads = list(chain(live_loads, item, snow_loads, other_loads))
+        for item in climatic:
+            variable_loads = list(chain(live_loads, item, other_loads))
 
             for loadname in earthquake_loads:
                 combo = LoadCombination(
@@ -326,21 +331,13 @@ class Loads(UserDict):
         perm_loads = self.find_by_type(LoadType.PERMANENT)
         live_loads = self.find_by_type(LoadType.LIVE)
         other_loads = self.find_by_type(LoadType.OTHER)
-        snow_loads = self.find_by_type(LoadType.SNOW)
-        wind_loads = self.find_by_type(LoadType.WIND)
-        temperature_loads = self.find_by_type(LoadType.TEMPERATURE)
-        wind_temp = list(product(wind_loads, temperature_loads))
-        if len(wind_temp) == 0:
-            # Fall back to wind-only groups; if there are no wind loads either,
-            # keep a single empty group so live/snow/other variable loads are
-            # still combined (otherwise no combinations are generated at all).
-            wind_temp = [{w} for w in wind_loads] or [set()]
+        climatic = self._climatic_groups()
 
         combinations = {}
 
         # Characteristic loads combinations
-        for item in wind_temp:
-            variable_loads = list(chain(live_loads, item, snow_loads, other_loads))
+        for item in climatic:
+            variable_loads = list(chain(live_loads, item, other_loads))
 
             for j in range(len(variable_loads)):
                 combo = LoadCombination(
@@ -368,8 +365,8 @@ class Loads(UserDict):
                     combinations[combo.name] = combo
 
         # Frequent loads combinations
-        for item in wind_temp:
-            variable_loads = list(chain(live_loads, item, snow_loads, other_loads))
+        for item in climatic:
+            variable_loads = list(chain(live_loads, item, other_loads))
 
             for j, __name in enumerate(variable_loads):
                 combo = LoadCombination(
@@ -397,8 +394,8 @@ class Loads(UserDict):
                     combinations[combo.name] = combo
 
         # Quasi-permanent loads combinations
-        for item in wind_temp:
-            variable_loads = list(chain(live_loads, item, snow_loads, other_loads))
+        for item in climatic:
+            variable_loads = list(chain(live_loads, item, other_loads))
 
             for __name in variable_loads:
                 combo = LoadCombination(

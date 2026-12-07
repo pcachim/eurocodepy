@@ -1,23 +1,12 @@
 # Copyright (c) 2024 Paulo Cachim
 # SPDX-License-Identifier: MIT
 
-"""Eurocode 7 - Geotechnical design module.
+"""Eurocode 7 - Geotechnical materials.
 
-This module provides functions and classes for geotechnical design according to
+Soil materials, partial safety factors and seismic soil parameters according to
 Eurocode 7 (EN 1997-1:2004).
-It includes calculations for bearing capacity, earth pressures,
-and other geotechnical parameters.
 """
 
-from .bearing_capacity import (
-    bearing_resistance as bearing_resistance,
-    seismic_bearing_resistance as seismic_bearing_resistance,
-    soil_gamma_rd as soil_gamma_rd,
-)
-from .earth_pressures import (
-    EarthPressureModels as EarthPressureModels,
-    pressure_coefficients as pressure_coefficients,
-)
 from .materials import (
     Soil as Soil,
     SoilEnum as SoilEnum,
@@ -29,11 +18,6 @@ from .materials import (
 )
 
 __all__ = [
-    "bearing_resistance",
-    "seismic_bearing_resistance",
-    "soil_gamma_rd",
-    "EarthPressureModels",
-    "pressure_coefficients",
     "Soil",
     "SoilEnum",
     "SoilSafetyFactors",

@@ -131,19 +131,3 @@ def test_fctk_05_is_the_table_value_not_multiplied_by_fctm():
     assert c.fctk_95 == pytest.approx(3.8)
 
 
-def test_from_partial_factors_on_check_inputs():
-    from eurocodepy.ec2.uls.punch_check import PunchInput
-    from eurocodepy.ec2.uls.shear_check import ShearInput
-
-    p = PunchInput.from_partial_factors("2023", "accidental",
-                                        d=0.25, bx=0.4, by=0.4, fck=30.0, fyk=500.0)
-    assert (p.gamma_v, p.gamma_c, p.gamma_s, p.edition) == (1.15, 1.15, 1.0, "2023")
-    # explicit fields win; the default edition is 2004 and keeps gamma_v's default
-    q = PunchInput.from_partial_factors(d=0.25, bx=0.4, fck=30.0, fyk=500.0, gamma_v=1.3)
-    assert (q.gamma_v, q.gamma_c, q.edition) == (1.3, 1.5, "2004")
-    # serviceability has no gamma_v: the field default stays
-    assert PunchInput.from_partial_factors("2023", "serviceability", d=0.25, bx=0.4,
-                                           fck=30.0, fyk=500.0).gamma_v == 1.4
-    # classes without gamma_v / edition just get gamma_c and gamma_s
-    s = ShearInput.from_partial_factors("2023", "fatigue", b=0.3, d=0.5, fck=30.0, fyk=500.0)
-    assert (s.gamma_c, s.gamma_s) == (1.5, 1.15)

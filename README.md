@@ -11,7 +11,7 @@
 
 A Python library for structural design calculations according to the **Eurocode** standards.
 `eurocodepy` provides composable, engineering-focused building blocks — material databases,
-load combinations, section utilities, and code-compliant design checks — that you can drop
+load combinations, seismic spectra and section utilities — that you can drop
 into scripts, notebooks, or larger analysis tools.
 
 > **Documentation:** <https://pcachim.github.io/eurocodepy/>  
@@ -53,10 +53,10 @@ catalogue properties (`A`, `Iy`, `Iz`, `Wpl_y`, `IT`, `Iw`, … in cm):
 | Module | Standard | Key functionality |
 |--------|----------|------------------|
 | `ec1` | EN 1991 / EN 1990 | Load types, force resultants, ULS / SLS / ALS load combinations, wind (EN 1991-1-4) |
-| `ec2` | EN 1992-1-1 (2004 and 2023), EN 1992-2 | Concrete, reinforcement and prestress; ULS bending, shear, torsion, punching, detailing; membranes, slabs and shells (Annex G, Annex LL, sandwich model); SLS crack width; creep, shrinkage and relaxation (Annex B); fire |
-| `ec3` | EN 1993-1-1, 1-8 | Steel materials; I, CHS, RHS, SHS profiles; section classification, section and member checks; bolted and pinned connections, weld groups |
-| `ec5` | EN 1995-1-1 (2004 and 2025) | Timber materials (solid, glulam); `kmod`; ULS bending, shear, tapered and curved beams; SLS floor vibration |
-| `ec7` | EN 1997-1, EN 1998-5 | Soil materials; shallow foundation bearing resistance; seismic bearing resistance; earth pressure coefficients |
+| `ec2` | EN 1992-1-1 (2004 and 2023) | Concrete, reinforcement and prestress; partial factors; creep, shrinkage and relaxation (Annex B) |
+| `ec3` | EN 1993-1-1, 1-8 | Steel materials; I, CHS, RHS, SHS profiles; section classification; bolts, bolted and pinned connections |
+| `ec5` | EN 1995-1-1 (2004 and 2025) | Timber materials (solid, glulam, LVL, CLT); `kmod`, `kdef`; design values |
+| `ec7` | EN 1997-1, EN 1998-5 | Soil materials, partial factors and seismic soil parameters |
 | `ec8` | EN 1998-1 | Elastic and design response spectra; Portuguese and standard CEN national annexes; spectrum plotting and export |
 | `utils` | — | Cross sections, section properties of reinforced sections, principal stresses, stress invariants |
 
@@ -92,26 +92,10 @@ print(r.fyk, r.fyd)                  # 500 MPa, ~434.8 MPa
 c23 = ec.ec2.get_concrete('C50/60', edition='2023', loading='other')
 print(c23.eta_cc, c23.k_tc, c23.fcd)
 
-# ── Bending and shear of a rectangular beam (EN 1992-1-1:2004) ─────────────
-# m, cm², kNm, MPa (see the documentation of each function for its units)
-MRd, eps_s, x = ec.ec2.calc_mrd(b=0.30, d=0.46, ast=8.04, fcd=c.fcd, fyd=r.fyd)
-from eurocodepy.ec2.uls.shear import calc_vrdc
-vrd_min, vrd_c, vrd = calc_vrdc(bw=0.30, d=0.46, fck=30, g_c=1.5, rho_l=0.0117)
-print(f"MRd = {MRd:.1f} kNm, VRd,c = {vrd:.1f} kN")
-
-# ── Shear check of EN 1992-1-1:2023, clause 8.2 ─────────────────────────────
-from eurocodepy.ec2 import uls2023
-shear = uls2023.eurocode2_shear_check(
-    uls2023.ShearInput(b=0.3, d=0.5, fck=30, fyk=500, as_long=0.0015), v_ed=150.0)
-print(shear.mode, shear.asw_s)       # 'stirrups', Asw/s [m²/m]
-
 # ── Structural steel (EN 1993) ─────────────────────────────────────────────
 steel = ec.Steel('S355')
 profile = ec.ec3.ProfilesI['IPE300']
 print(steel.fyk, profile.A, profile.Iy)      # 355 MPa, cm², cm⁴
-check = ec.ec3.section_check_profile(
-    profile, steel.fyk, ec.ec3.SectionForces(my_ed=100.0, vz_ed=80.0))
-print(f"utilization = {check.utilization:.2f}")
 
 # ── Timber (EN 1995) ───────────────────────────────────────────────────────
 from eurocodepy.ec5.materials import SolidTimber, ServiceClass, LoadDuration
@@ -135,13 +119,6 @@ spec = ec.spectrum.get_spectrum_ec8(
 )
 ec.spectrum.draw_spectrum_ec8(spec, show=False)       # show=True opens the window
 ec.spectrum.write_spectrum_ec8(spec, filename='spectrum.csv')
-
-# ── Shallow foundation bearing resistance (EN 1997): angles in radians ─────
-import numpy as np
-from eurocodepy.ec7 import bearing_resistance
-Rd = bearing_resistance(Bx=1.5, By=2.0, Hx=20, Hy=0, N=200,
-                        phi=np.radians(30.0), gamma=18.0, q=0.0, c=0.0)
-print(f"Rd = {Rd:.1f} kPa")                            # bearing stress
 
 # ── Creep coefficient (EN 1992-1-1:2023, Annex B) ──────────────────────────
 from eurocodepy.ec2.sls.creep import creep_coef

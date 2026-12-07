@@ -2,12 +2,10 @@
 
 ## Overview
 
-The `ec7` module provides tools for geotechnical design according to EN 1997-1:
-soil definitions, partial factors of the design approaches, bearing resistance of shallow
-foundations (static and seismic, EN 1998-5) and earth pressure coefficients.
+The `ec7` module provides the soils of geotechnical design according to EN 1997-1: soil definitions,
+partial factors of the design approaches and the seismic soil parameters of EN 1998-5.
 
-**Angles are in radians** in the calculation functions (`bearing_resistance`, `seismic_bearing_resistance`,
-`pressure_coefficients`). `Soil(friction_angle=30.0)` takes degrees and stores radians.
+`Soil(friction_angle=30.0)` takes degrees and stores radians.
 
 ---
 
@@ -43,13 +41,11 @@ Members (each is a `SoilSafetyFactors`): `EQU`, `EQU_ACC`, `STRGEO_A1`, `STRGEO_
 ### Seismic parameters
 
 ```python
-from eurocodepy.ec7 import get_soil_seismic_parameters, soil_gamma_rd
+from eurocodepy.ec7 import get_soil_seismic_parameters
 
 params = get_soil_seismic_parameters("S1", "PT", "C", "ii", "PT1", "1_2")   # name, code, soil, class, spectrum, zone
 params.alpha, params.smax, params.avg_ahg, params.r
 params.kh, params.kv                             # horizontal and vertical seismic coefficients
-
-soil_gamma_rd["compact sand"]                    # γRd by soil type: 1.0, 1.15, 1.5 …
 ```
 
 ### `SoilSurcharge`
@@ -58,49 +54,9 @@ soil_gamma_rd["compact sand"]                    # γRd by soil type: 1.0, 1.15,
 
 ---
 
-## Bearing resistance — `ec7.bearing_capacity`
-
-```python
-import numpy as np
-from eurocodepy.ec7 import bearing_resistance, seismic_bearing_resistance
-
-phi = np.radians(30.0)
-
-# EN 1997-1: effective width Bx, length By, horizontal loads Hx, Hy and vertical load N
-# [m, kN], effective friction angle, unit weight [kN/m³], surcharge beside the footing q [kPa], cohesion c
-q = 0.8 * 18.0
-r = bearing_resistance(Bx=1.5, By=2.0, Hx=20.0, Hy=0.0, N=200.0, phi=phi, gamma=18.0, q=q, c=0.0)
-
-# EN 1998-5: True where the verification is satisfied (two vertical directions)
-ok = seismic_bearing_resistance(ag=0.2, avg_ahg=0.5, S=1.4, B=1.5, H=20.0, N=200.0, M=10.0,
-                                phi=phi, gamma_s=18.0)            # cu=..., soil_type="coherent" for clays
-```
-
-`bearing_resistance` also takes arrays (one value per combination).
-
----
-
-## Earth pressures — `ec7.earth_pressures`
-
-```python
-import numpy as np
-from eurocodepy.ec7 import pressure_coefficients, EarthPressureModels
-
-phi, delta = np.radians(30.0), np.radians(15.0)      # soil and wall friction angles
-theta, beta = 0.0, 0.0                                # backfill slope and wall inclination
-Ka, Kp, Kaq, Kpq, dkas1, dkps1, dkas2, dkps2 = pressure_coefficients(
-    phi, delta, theta, beta, method=EarthPressureModels.COULOMB)
-```
-
-Methods (`EarthPressureModels`): `RANKINE`, `COULOMB`, `EC7` (the default) and
-`INREST`. `Kaq` and `Kpq` are the coefficients at rest; `dkas*` and `dkps*` the seismic increments of EN 1998-5
-when `seismic=` (a `SoilSeismicParameters`) is given.
-
----
-
 ## Compliance
 
-Calculations follow EN 1997-1:2004. Seismic bearing resistance follows EN 1998-5.
+Values follow EN 1997-1:2004 and EN 1998-5.
 
 ## Further reading
 

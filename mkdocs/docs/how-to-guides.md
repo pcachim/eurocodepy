@@ -153,68 +153,6 @@ The check inputs (`PunchInput`, `ShearInput`, `MembraneInput`, …) have `from_p
 
 ---
 
-## How to produce a calculation report
-
-Most checks accept `trace=` with a `CalcReport`: each step (symbol, value, unit, clause, expression) is recorded
-and the report can be written as a dictionary, JSON or Markdown with LaTeX.
-
-```python
-from eurocodepy.calc_report import CalcReport
-from eurocodepy.ec2.uls import design_anchorage_length
-
-report = CalcReport(title="Anchorage of a ϕ16 bar")
-anchorage = design_anchorage_length(phi=16, fck=30, fyk=500, cd=40, good_bond=True, trace=report)
-
-print(report.to_markdown())          # sections with the clause and the formula of each step
-data = report.to_dict()              # {'schema_version', 'title', 'meta', 'sections': [...]}
-```
-
-The checks of EC2 (`uls`, `uls2023`), EC3 (`section_check_profile`, `member_check_profile`,
-`classify_section`) and EC5 take it; with `trace=None` (the default) nothing is recorded.
-
----
-
-## How to check shear resistance of a concrete beam (EN 1992)
-
-```python
-from eurocodepy.ec2.uls.shear import calc_vrdc, calc_vrd, calc_vrdmax, calc_asws
-
-# Section and material
-b_w = 0.30   # web width [m]
-d   = 0.46   # effective depth [m]
-rho = 0.0117 # tensile reinforcement ratio As/(b_w·d)
-fck, g_c = 30, 1.5     # [MPa]
-fyk, g_s = 500, 1.15   # shear reinforcement [MPa]
-
-# Design shear resistance without shear reinforcement [kN]
-vrd_min, vrd_c, vrd = calc_vrdc(b_w, d, fck, g_c, rho)
-print(f"VRd,c = {vrd:.1f} kN")
-
-# Required shear reinforcement for VEd = 180 kN, cot θ = 2
-asw_s, vrd_max = calc_asws(b_w, d, fck, g_c, fyk, g_s, 2.0, 180.0)
-print(f"Asw/s = {asw_s * 1e4:.2f} cm²/m (VRd,max = {vrd_max:.0f} kN)")
-```
-
----
-
-## How to compute earth pressures (EN 1997)
-
-```python
-import numpy as np
-from eurocodepy.ec7 import pressure_coefficients, EarthPressureModels
-
-phi   = np.radians(30.0)   # soil friction angle
-delta = np.radians(15.0)   # wall friction angle
-theta = 0.0                # slope of the backfill
-beta  = 0.0                # slope of the wall
-
-# Ka, Kp, Kaq, Kpq, dkas1, dkps1, dkas2, dkps2
-Ka, Kp, *_ = pressure_coefficients(phi, delta, theta, beta, method=EarthPressureModels.COULOMB)
-print(f"Ka = {Ka:.3f},  Kp = {Kp:.3f}")
-```
-
----
-
 ## How to plot and export a seismic spectrum
 
 ```python
@@ -258,11 +196,9 @@ Nationally Determined Parameters take `annex=` with the country code:
 
 ```python
 from eurocodepy.ec2 import Concrete, material_partial_factors
-from eurocodepy.ec2.uls2023 import detailing
 
 Concrete("C30/37", edition="2023", annex="PT")        # the annex's values, if it has any
 material_partial_factors("2023", "persistent")         # annex=None: the Eurocode's values
-detailing.beam_max_spacings(0.5, annex="PT")
 ```
 
 An unknown code raises `ValueError` and lists the available ones. Add your own annex (a JSON
@@ -276,7 +212,6 @@ ec.register_annex({
     "country": "XX",
     "editions": {"ec2": {"2023": {
         "partial_factors": {"materials": {"persistent": {"gamma_c": 1.4}}},
-        "detailing": {"beams": {"s_l_max": 0.7}},
     }}},
 })
 Concrete("C30/37", edition="2023", annex="XX").gamma_c    # 1.4
@@ -284,5 +219,5 @@ ec.available_annexes()                                      # ['PT', 'XX']
 ```
 
 `loads` (`wind`, `seismic`, `live`) in the file add the country next to `EU`, so
-`wind_get_params("XX", ...)` and the EC1/EC7/EC8 functions find it. The package only ships the
+`wind_get_params("XX", ...)` and the EC1/EC8 functions find it. The package only ships the
 values it can source; it never invents an annex.

@@ -77,7 +77,8 @@ with prof_name.open(encoding="utf-8") as f:
 # (data/national_annexes/<COUNTRY>.json); it is merged here, next to the EU data,
 # so that ``db["Loads"][...]["Locale"][country]`` keeps working for every reader.
 _LOADS_PATH = {"live": ("Live", "Locale"), "seismic": ("Seismic", "Locale"),
-               "wind": ("Wind", "locale")}
+               "wind": ("Wind", "locale"), "snow": ("Snow", "locale"),
+               "thermal": ("Thermal", "locale")}
 
 
 def _merge_annex_loads(country: str, loads: dict) -> None:

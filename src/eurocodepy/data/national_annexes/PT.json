@@ -4,6 +4,15 @@
     "source": "Portuguese National Annexes (values moved from eurocodes.json; no EN 1992-1-1:2023 patch yet)",
     "version": "1",
     "loads": {
+        "snow": {
+            "Cesl": 2.5
+        },
+        "thermal": {
+            "T0": 15.0,
+            "colour": {"Bright light": 0.0, "Light": 3.0, "Dark": 5.0},
+            "interior": {"summer": 25.0, "winter": 18.0},
+            "altitude_correction": {"step": 100.0, "max": 1.0, "min": 0.5}
+        },
         "live": {
             "A": {
                 "Description": "Areas for domestic and residential activities",
@@ -520,7 +529,7 @@
                 },
                 "II": {
                     "z0": 0.05,
-                    "zmin": 2.0,
+                    "zmin": 3.0,
                     "desc": "Zona de vegetação rasteira, tal como erva, e obstáculos isolados (árvores, edifícios) com separações entre si de, pelo menos, 20 vezes a sua altura"
                 },
                 "III": {

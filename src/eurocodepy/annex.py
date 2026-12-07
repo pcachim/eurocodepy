@@ -11,7 +11,8 @@ What a National Annex changes is a *patch* kept in its own file,
       "country": "PT",
       "name": "Portugal",
       "source": "...", "version": "...",
-      "loads": {"wind": {...}, "seismic": {...}, "live": {...}},
+      "loads": {"wind": {...}, "seismic": {...}, "live": {...}, "snow": {...},
+                "thermal": {...}},
       "editions": {
         "ec2": {
           "2023": {
@@ -41,7 +42,7 @@ import json
 from pathlib import Path
 
 _DIR = Path(__file__).parent / "data" / "national_annexes"
-LOAD_KINDS = ("wind", "seismic", "live")
+LOAD_KINDS = ("wind", "seismic", "live", "snow", "thermal")
 _TOP_KEYS = {"country", "name", "source", "version", "loads", "editions"}
 _registry: dict[str, dict] = {}
 _builtin_read = False

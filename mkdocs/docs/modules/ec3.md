@@ -3,12 +3,11 @@
 ## Overview
 
 The `ec3` module provides tools for the design of steel structures according to
-EN 1993-1-1: material properties, standard rolled profiles, bolted and welded connections,
-section classification and the ULS section and member checks.
+EN 1993-1-1: material properties, standard rolled profiles, bolted and welded connections
+and section classification.
 
 Profile properties are those of the catalogue: **dimensions in cm, areas in cm², inertia in cm⁴**.
-The checks take strengths in N/mm², forces in kN and moments in kNm, and read the geometry of a
-profile converting cm to mm.
+Strengths are in N/mm², forces in kN and moments in kNm.
 
 ---
 
@@ -111,7 +110,7 @@ r['ShearRatio'], r['BearingRatio'], r['TensileRatio'], r['PunchingRatio']
 
 ---
 
-## ULS checks — `ec3`
+## Section classification — `ec3.classification`
 
 ### Classification (EN 1993-1-1, 5.5)
 
@@ -121,33 +120,6 @@ from eurocodepy.ec3 import classify_section
 c = classify_section(section, fy=355.0, n_ed=0.0, m_ed=100.0)     # kN, kNm
 c.section_class
 ```
-
-### Section resistance (6.2)
-
-```python
-from eurocodepy.ec3 import section_check_profile, SectionForces
-
-r = section_check_profile(section, 355.0, SectionForces(n_ed=0.0, my_ed=100.0, vz_ed=80.0))
-r.utilization
-```
-
-`eurocode3_section_check(SectionResistanceInput(...), SectionForces(...))` is the same check for
-a section described by its dimensions instead of a profile.
-
-### Member buckling (6.3, Eqs. 6.61 and 6.62)
-
-```python
-from eurocodepy.ec3 import member_check_profile
-
-r = member_check_profile(section, 355.0, n_ed=-200.0, my_ed=80.0,
-                         lcr_y=4000.0, lcr_z=4000.0, l_lt=4000.0)      # buckling lengths [mm]
-r.utilization
-```
-
-`eurocode3_member_check(MemberInput(...))` takes the section properties directly. All the checks accept
-`trace=` (a `CalcReport`) to record the steps.
-
----
 
 ## Compliance
 

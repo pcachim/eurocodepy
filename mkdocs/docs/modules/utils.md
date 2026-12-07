@@ -26,7 +26,7 @@ r.shape                                        # CrossSectionShape member
 CircularCrossSection(0.40).area
 ```
 
-These objects are what the EC5 checks (`ec5.uls`) take as `section`.
+These objects are the `section` of the timber checks.
 
 ---
 

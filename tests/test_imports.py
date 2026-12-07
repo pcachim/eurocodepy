@@ -10,6 +10,8 @@ or:
 import importlib
 import pkgutil
 
+import pytest
+
 import eurocodepy
 
 
@@ -59,16 +61,25 @@ def test_key_public_api():
     from eurocodepy import dbase, ec1, ec2, ec3, ec5, ec7, ec8, units, utils
     from eurocodepy.ec1.combos import Loads, Load, LoadType
     from eurocodepy.ec8.spectrum import calc_spectrum, calc_elastic_spectrum
-    from eurocodepy.ec2.uls import calc_asws, calc_vrd, calc_vrdmax, RCBeam
-    from eurocodepy.ec3.uls import eurocode3_combined_check, calc_Ncr_TF
-    from eurocodepy.ec2.sls import crack_opening, is_cracked
+    from eurocodepy.ec2 import Concrete, Reinforcement, creep_coef, shrink_strain
+    from eurocodepy.ec3 import Steel, classify_section
+    from eurocodepy.ec5.materials import Timber
+    from eurocodepy.ec7 import Soil
     from eurocodepy.ec1.wind import q_p, c_o
     for obj in (dbase, ec1, ec2, ec3, ec5, ec7, ec8, units, utils,
                 Loads, Load, LoadType, calc_spectrum, calc_elastic_spectrum,
-                calc_asws, calc_vrd, calc_vrdmax, RCBeam,
-                eurocode3_combined_check, calc_Ncr_TF,
-                crack_opening, is_cracked, q_p, c_o):
+                Concrete, Reinforcement, creep_coef, shrink_strain,
+                Steel, classify_section, Timber, Soil, q_p, c_o):
         assert obj is not None
+
+
+def test_no_member_design():
+    """Member design is not part of the package (eurocodepy >= 2027.1.0)."""
+    import importlib
+    for name in ("eurocodepy.ec2.uls", "eurocodepy.ec2.uls2023", "eurocodepy.ec3.uls",
+                 "eurocodepy.ec5.uls", "eurocodepy.ec7.bearing_capacity"):
+        with pytest.raises(ModuleNotFoundError):
+            importlib.import_module(name)
 
 
 if __name__ == "__main__":

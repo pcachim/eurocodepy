@@ -5,6 +5,7 @@
 
 Peak velocity pressure and the terrain / orography coefficients.
 """
+from . import coefficients as coefficients
 from . import pressure as pressure
 from .pressure import (
     I_v as I_v,
@@ -18,6 +19,7 @@ from .pressure import (
 )
 
 __all__ = [
+    "coefficients",
     "pressure",
     "s_coef",
     "c_o",

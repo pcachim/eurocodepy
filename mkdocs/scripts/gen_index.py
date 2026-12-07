@@ -17,7 +17,7 @@ NAVIGATION = """## Navigation
 
 - [Tutorials](tutorials.md) — step-by-step worked examples
 - [How-to guides](how-to-guides.md) — recipes for common tasks
-- [Modules](modules/ec2/index.md) — one page per Eurocode ([EC1](modules/ec1.md), [EC2](modules/ec2/index.md),
+- [Modules](modules/ec2.md) — one page per Eurocode ([EC1](modules/ec1.md), [EC2](modules/ec2.md),
   [EC3](modules/ec3.md), [EC5](modules/ec5.md), [EC7](modules/ec7.md), [EC8](modules/ec8.md), [utils](modules/utils.md)),
   and [editions and National Annexes](modules/editions.md)
 - [Code reference](reference/) — generated API documentation

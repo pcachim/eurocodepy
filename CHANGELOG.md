@@ -3,7 +3,22 @@
 Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licensed under the
 GNU Lesser General Public License v3.0 or later.
 
-## Unreleased
+## 2027.1.0 — 2026-12-07
+### Removed
+- **Member design is no longer part of the package.** The ULS and SLS checks of members (`ec2.uls`, `ec2.uls2023`, `ec2.fire`, the crack width and deflection checks of `ec2.sls`, `ec3.uls`, `ec5.uls`, `ec5.uls2025`, `ec5.sls`, and the bearing resistance and earth pressures of `ec7`) and the names `ec2`, `ec3`, `ec5` and `ec7` re-exported from them are gone, with their tests, validation and documentation. `eurocodepy` keeps the database, the materials, the actions (EC1), the seismic spectra (EC8), the National Annexes, units, section properties, calculation reports, creep and shrinkage, and steel section classification. Versions up to 2027.0.13 keep the modules under their licence.
+### Fixed (wind)
+- Fixed `s_coef` downwind of a hill (EN 1991-1-4 Annex A): the exponent uses `x/Ld`, not `x/Lu`.
+### Added (wind)
+- `ec1.wind.coefficients`: pressure coefficients and zones of rectangular buildings (EN 1991-1-4 §7.2): vertical walls, flat roofs with sharp eaves or parapets, default `cpi`, `cpe` by loaded area, windward reference heights and the lack of correlation factor.
+### Changed (combinations)
+- **Snow cases are alternatives**: each is a complete arrangement (undrifted, drifted) and two are never summed in a combination. A model that split one snow action into several cases to add them must now put them in one case.
+### Added (actions)
+- `ec1.snow`: `mu1(alpha)`, `roof_snow_load(sk, mu, ce, ct)` and the recommended `Ce`, `Ct` (`snow_parameters`); the arrangements of pitched and cylindrical roofs (`pitched_roof`, `cylindrical_roof`), the drift below a taller construction (`abutting_roof`) and the exceptional ground snow (`exceptional_ground_snow`; `Cesl` 2.5 in the Portuguese annex).
+- `ec1.thermal`: the uniform temperature of buildings with the values of the Portuguese annex (`T0`, interior temperatures, colour of the surface, altitude correction), in `PT.json`. The annexes take `snow` and `thermal` loads.
+### Fixed (actions)
+- Portuguese national annex, wind: `zmin` of terrain category II is 3 m (it had the 2 m of EN 1991-1-4).
+- `ec1.combos`: temperature cases were left out of every combination of a model without wind cases, and with wind cases every combination had a temperature. Each wind case now combines with each temperature case and without temperature (temperature cases are never summed).
+- `ec1.wind.v_p` returned `(1 + 7 Iv) vm`, without the square root: the peak velocity is `sqrt(1 + 7 Iv) vm`, so that `0.5 rho vp^2` is `q_p` (which was right).
 
 ## 2027.0.12 — 2026-10-20
 ### Added

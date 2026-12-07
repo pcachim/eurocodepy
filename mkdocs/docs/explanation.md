@@ -39,28 +39,18 @@ eurocodepy/
 ├── calc_report ← `CalcReport`: the steps of a check (`trace=`), as dict, JSON or Markdown
 ├── national_parameters  ← Portuguese municipal data (seismic, wind, snow, temperature)
 ├── ec1         ← EN 1991: load types, forces, combinations (ULS/SLS/ALS), wind
-├── ec2         ← EN 1992: concrete, reinforcement, prestress; ULS and SLS of 2004 (uls, sls)
-│                  and of 2023 (uls2023, time_dependent2023); slabs, membranes and shells
-├── ec3         ← EN 1993: steel materials, profiles, connections, classification, section and member checks
-├── ec5         ← EN 1995: timber materials, ULS checks (2004 and 2025), SLS vibration
-├── ec7         ← EN 1997: soils, bearing resistance, earth pressures
+├── ec2         ← EN 1992: concrete, reinforcement, prestress; creep and shrinkage (sls,
+│                  time_dependent2023)
+├── ec3         ← EN 1993: steel materials, profiles, connections, classification
+├── ec5         ← EN 1995: timber materials and design values (2004 and 2025)
+├── ec7         ← EN 1997: soils, partial factors, seismic soil parameters
 ├── ec8         ← EN 1998: response spectra, national annex parameters
 └── utils       ← Cross sections, section properties, stress calculations
 ```
 
-Each Eurocode module follows a consistent internal layout where it makes sense:
-
-```
-ecN/
-├── __init__.py   ← public exports
-├── materials.py  ← material classes and grade enumerations
-├── uls/          ← Ultimate Limit State check functions (edition 2004)
-├── uls2023/      ← the same for the second generation where it changed (ec2; ec5 has uls2025)
-└── sls/          ← Serviceability Limit State check functions
-```
-
-The functions of the second generation mirror the old ones (`ec2.uls` / `ec2.uls2023`), so a check can be
-swapped by changing the import or the `edition=` argument.
+Each Eurocode module keeps its material classes and grade enumerations in `materials.py` and its
+public names in `__init__.py`. The design and verification of members (ULS and SLS checks) is not part
+of this package since version 2027.1.0.
 
 ---
 

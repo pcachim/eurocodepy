@@ -7,7 +7,6 @@ import copy
 import pytest
 
 from eurocodepy import dbase
-from eurocodepy.ec5 import uls2025
 from eurocodepy.ec5.materials import (LoadDuration, ServiceClass, Timber,
                                       TimberClass, TimberForcesType)
 
@@ -243,20 +242,19 @@ def test_fc0k_factor_is_optional_and_not_applied_to_design_values():
 
 # ── the 2025 checks run on a 2025 timber ────────────────────────────────────
 
-def test_2025_section_check_with_sc3_and_sc4():
-    from eurocodepy.utils import RectangularCrossSection
-    inp_cls = uls2025.TimberSectionInput
-    f = uls2025.TimberForces(my_ed=50.0, vz_ed=20.0)
-    for grade, sc in (("GL24h", ServiceClass.SC3), ("C24", ServiceClass.SC4)):
-        t = TimberClass(grade, edition="2025")
-        r = uls2025.eurocode5_section_check(inp_cls(
-            section=RectangularCrossSection(0.14, 0.6), timber=t,
-            service_class=sc, load_duration=M, l_0y=3000, l_0z=3000, l_0m=3000), f)
-        assert r.utilization > 0
-
 
 def test_json_is_valid_and_has_the_ec5_editions():
     ed = dbase.db["Editions"]["ec5"]
     assert ed["2004"] == {"default": True}
     assert ed["2025"]["default"] is False
     assert copy.deepcopy(ed)["2025"]["source"].startswith("EN 1995-1-1:2025")
+
+
+# ── EN 1995-1-1:2004, 3.3(3): the size effect of glued laminated timber ─────
+
+def test_kh_glulam_2004():
+    g = TimberClass("GL24h")                                                # 2004, the default edition
+    assert g.k_h(0.4, TimberForcesType.Bending) == pytest.approx((0.6 / 0.4) ** 0.1)      # min{(600/h)^0.1; 1.1}
+    assert g.k_h(0.2, TimberForcesType.Bending) == pytest.approx(1.1)                     # the cap
+    assert g.k_h(0.9, TimberForcesType.Bending) == 1.0                                    # 600 mm or more: none
+    assert g.k_h(0.3, TimberForcesType.Shear) == 1.0                                      # none for shear

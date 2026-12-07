@@ -12,6 +12,7 @@ from eurocodepy import utils as utils
 from . import combos as combos
 from . import forces as forces
 from . import snow as snow
+from . import thermal as thermal
 from . import wind as wind
 from .combos import (
     CombinationType as CombinationType,
@@ -42,6 +43,7 @@ __all__ = [
     "combos",
     "forces",
     "snow",
+    "thermal",
     "wind",
     "CombinationType",
     "Load",
