@@ -3,6 +3,12 @@
 Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licensed under the
 GNU Lesser General Public License v3.0 or later.
 
+## Unreleased
+### Added (seismic)
+- **Vertical spectrum** of EN 1998-1: `get_vertical_spectrum_parameters` (`avg` with the importance factor, `T_B`, `T_C`, `T_D` of Table 3.4 or of Table NA-3.4 of the Portuguese annex), `calc_vertical_elastic_spectrum` (§3.2.2.3, eqs. 3.8 to 3.11) and `calc_vertical_spectrum` (§3.2.2.5(5), the design spectrum with `avg` and `S` = 1). The corner periods are in `VerticalSpectrum` of the seismic data (EU and PT).
+### Fixed (seismic)
+- `avg_ahg` of the recommended values was 0.5 for both types: it is 0.90 for type 1 and 0.45 for type 2 (EN 1998-1 Table 3.4). This also changes `kv` of `ec7.materials` for CEN type 1 (`avg/ag` > 0.6: `kv = 0.5 kh`, EN 1998-5 §7.3.2.2(7)).
+
 ## 2027.1.0 — 2026-12-07
 ### Removed
 - **Member design is no longer part of the package.** The ULS and SLS checks of members (`ec2.uls`, `ec2.uls2023`, `ec2.fire`, the crack width and deflection checks of `ec2.sls`, `ec3.uls`, `ec5.uls`, `ec5.uls2025`, `ec5.sls`, and the bearing resistance and earth pressures of `ec7`) and the names `ec2`, `ec3`, `ec5` and `ec7` re-exported from them are gone, with their tests, validation and documentation. `eurocodepy` keeps the database, the materials, the actions (EC1), the seismic spectra (EC8), the National Annexes, units, section properties, calculation reports, creep and shrinkage, and steel section classification. Versions up to 2027.0.13 keep the modules under their licence.

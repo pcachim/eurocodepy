@@ -13,6 +13,8 @@ from eurocodepy.ec8 import spectrum as spectrum
 from eurocodepy.ec8.spectrum import (
     calc_elastic_spectrum as calc_elastic_spectrum,
     calc_spectrum as calc_spectrum,
+    calc_vertical_elastic_spectrum as calc_vertical_elastic_spectrum,
+    calc_vertical_spectrum as calc_vertical_spectrum,
     damping_correction as damping_correction,
     draw_spectrum_ec8 as draw_spectrum_ec8,
     get_elastic_spectrum_user as get_elastic_spectrum_user,
@@ -20,6 +22,7 @@ from eurocodepy.ec8.spectrum import (
     get_spectrum_ec8 as get_spectrum_ec8,
     get_spectrum_parameters as get_spectrum_parameters,
     get_spectrum_user as get_spectrum_user,
+    get_vertical_spectrum_parameters as get_vertical_spectrum_parameters,
     write_spectrum_ec8 as write_spectrum_ec8,
 )
 
@@ -29,6 +32,8 @@ __all__ = [
     "spectrum",
     "calc_elastic_spectrum",
     "calc_spectrum",
+    "calc_vertical_elastic_spectrum",
+    "calc_vertical_spectrum",
     "damping_correction",
     "draw_spectrum_ec8",
     "get_elastic_spectrum_user",
@@ -36,5 +41,6 @@ __all__ = [
     "get_spectrum_ec8",
     "get_spectrum_parameters",
     "get_spectrum_user",
+    "get_vertical_spectrum_parameters",
     "write_spectrum_ec8",
 ]

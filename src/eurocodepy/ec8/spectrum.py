@@ -252,6 +252,90 @@ def calc_elastic_spectrum(period: float, a_g: float, s_val: float,  # noqa: PLR0
     return ag_s * eta * 2.5 * (t_c * t_d / period ** 2)
 
 
+#: Where the vertical spectrum of each code is in the seismic data: (locale, key).
+_VERTICAL_KEYS = {"CEN-1": ("EU", "CEN_1"), "CEN-2": ("EU", "CEN_2"),
+                  "PT-1": ("PT", "PT1"), "PT-2": ("PT", "PT2"), "PT-A": ("PT", "PTA")}
+
+
+def get_vertical_spectrum_parameters(code: str, coef_imp: str, zone: str) -> tuple:
+    """Get the parameters of the vertical elastic spectrum, EN 1998-1 sec. 3.2.2.3.
+
+    ``avg/ag``, ``T_B``, ``T_C`` and ``T_D`` are those of Table 3.4 (CEN-1, CEN-2) or
+    of Table NA-3.4 of the Portuguese annex (PT-1, PT-2, PT-A). The vertical spectrum
+    has no soil factor.
+
+    Args:
+        code (str): CEN-1, CEN-2, PT-1, PT-2 or PT-A
+        coef_imp (str): importance class (i, ii, iii, iv)
+        zone (str): zone, as :func:`get_spectrum_parameters` takes it
+
+    Returns:
+        tuple: a_vg (m/s2, with the importance factor), T_B, T_C, T_D
+
+    Raises:
+        ValueError: if the code has no vertical spectrum
+
+    """
+    code = str.upper(code)
+    if code not in _VERTICAL_KEYS:
+        msg = f"Code {code} has no vertical spectrum: {', '.join(_VERTICAL_KEYS)}"
+        raise ValueError(msg)
+    _, a_g, *_ = get_spectrum_parameters(code, coef_imp, "A", zone)
+    locale, key = _VERTICAL_KEYS[code]
+    local = dbase.SeismicLoads["Locale"][locale]
+    shape = local["VerticalSpectrum"][key]
+    return a_g * local["avg_ahg"][key], shape["T_B"], shape["T_C"], shape["T_D"]
+
+
+def calc_vertical_elastic_spectrum(period: float, a_vg: float,  # noqa: PLR0913, PLR0917
+            t_b: float, t_c: float, t_d: float, damping: float = 5.0) -> float:
+    """Elastic vertical response spectrum Sve(T), EN 1998-1 eqs. (3.8) to (3.11).
+
+    Args:
+        period (float): period (s)
+        a_vg (float): design ground acceleration in the vertical direction (m/s2)
+        t_b (float): spectrum parameter
+        t_c (float): spectrum parameter
+        t_d (float): spectrum parameter
+        damping (float, optional): viscous damping ratio (%). Defaults to 5.0.
+
+    Returns:
+        float: the elastic vertical spectral acceleration Sve (m/s2)
+
+    """
+    eta = damping_correction(damping)
+    if period < t_b:
+        return a_vg * (1.0 + period / t_b * (eta * 3.0 - 1.0))
+    if period < t_c:
+        return a_vg * eta * 3.0
+    if period < t_d:
+        return a_vg * eta * 3.0 * (t_c / period)
+    return a_vg * eta * 3.0 * (t_c * t_d / period ** 2)
+
+
+def calc_vertical_spectrum(period: float, a_vg: float, q: float,  # noqa: PLR0913, PLR0917
+            t_b: float, t_c: float, t_d: float, beta: float = 0.2) -> float:
+    """Design vertical spectrum, EN 1998-1 sec. 3.2.2.5(5).
+
+    The design spectrum of eqs. (3.13) to (3.16) with ``a_vg`` in place of ``a_g`` and
+    ``S`` = 1.0. Sec. 3.2.2.5(6): ``q`` should in general not exceed 1.5.
+
+    Args:
+        period (float): period (s)
+        a_vg (float): design ground acceleration in the vertical direction (m/s2)
+        q (float): behaviour factor
+        t_b (float): spectrum parameter
+        t_c (float): spectrum parameter
+        t_d (float): spectrum parameter
+        beta (float, optional): the lower bound factor. Defaults to 0.2.
+
+    Returns:
+        float: the design vertical spectral acceleration (m/s2)
+
+    """
+    return calc_spectrum(period, a_vg, 1.0, q, t_b, t_c, t_d, beta)
+
+
 def get_elastic_spectrum_user(  # noqa: PLR0913, PLR0917
     a_g: float,
     s_val: float,
