@@ -142,6 +142,16 @@ def soil_parameters(code: str, soil: str) -> dict:
     return dict(table[soil])
 
 
+def phi_factors(locale: str = "EU") -> dict[str, float]:
+    """The factors ``phi`` of EN 1998-1 Table 4.2 (4.2.4(2)), with which the variable loads count in the mass, ``psi_E,i = phi psi_2,i``, of an annex (the recommended ones where it gives none).
+
+    ``roof`` (roofs, and the snow on them), ``correlated`` (categories A to C, stories with correlated occupancies), ``independent`` (A to C, stories independently
+    occupied) and ``storage`` (categories D to F and archives).
+    """
+    table = dbase.SeismicLoads["Locale"]
+    return {**table["EU"]["phi"], **table.get(str(locale).strip().upper(), {}).get("phi", {})}
+
+
 def reference_acceleration(code: str, zone: str) -> float:
     """``agR`` of a zone of a code, in m/s2 (``"2.1"`` and ``"2_1"`` are the same zone)."""
     info = _code(code)

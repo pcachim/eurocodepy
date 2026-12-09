@@ -4639,6 +4639,7 @@
                             }
                         },
                         "beta": 0.2,
+                        "phi": {"roof": 1.0, "correlated": 0.8, "independent": 0.5, "storage": 1.0},
                         "avg_ahg": {
                             "CEN_1": 0.9,
                             "CEN_2": 0.45

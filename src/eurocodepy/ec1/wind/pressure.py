@@ -137,6 +137,26 @@ def c_r(z: float, z_min: float, z_0: float, z_0II: float) -> float:
     return k_r(z_0, z_0II) * log(zeff/z_0)
 
 
+def c_prob(p: float, K: float = 0.2, n: float = 0.5) -> float:
+    """The probability factor ``cprob = ((1 - K ln(-ln(1 - p))) / (1 - K ln(-ln 0.98)))^n`` (EN 1991-1-4 §4.2(2)P, expression 4.2, note 2) of an annual probability of
+    exceedance ``p`` (1 / the return period; 0.02 for 50 years gives 1). ``K`` and ``n`` are national parameters (recommended 0.2 and 0.5)."""
+    from math import log
+    if not 0.0 < p < 1.0:
+        msg = f"the annual probability of exceedance must be between 0 and 1, not {p}"
+        raise ValueError(msg)
+    base = 1.0 - K * log(-log(0.98))
+    return ((1.0 - K * log(-log(1.0 - p))) / base) ** n
+
+
+def c_prob_of(return_period: float, locale: str = "EU") -> float:
+    """``cprob`` of a return period in years (50 years: 1) with the ``K`` and ``n`` of an annex (``wind_parameters(locale)["cprob"]``)."""
+    if return_period <= 1.0:
+        msg = f"the return period must be over 1 year, not {return_period}"
+        raise ValueError(msg)
+    given = wind_parameters(locale)["cprob"]
+    return c_prob(1.0 / return_period, given["K"], given["n"])
+
+
 def v_b(vb_0: float, c_season: float=1.0, c_dir: float=1.0) -> float:
     """Calculate the basic wind velocity.
 
