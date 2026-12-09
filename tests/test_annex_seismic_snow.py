@@ -157,3 +157,15 @@ def test_a_base_must_exist_and_cannot_be_the_annex_itself():
         with pytest.raises(ValueError, match=text):
             ec.register_annex({"country": "X-9", "base": base})
     assert "X-9" not in ec.available_annexes()
+
+
+def test_uk_ground_snow_is_the_map_zone_plus_the_altitude_term():
+    from eurocodepy.ec1.snow import exceptional_ground_snow, ground_snow_load, snow_parameters
+    s100 = {"1": 0.30, "2": 0.40, "3": 0.50, "4": 0.60, "5": 0.70, "6.5": 0.85}
+    for zone, value in s100.items():
+        assert ground_snow_load(zone, 100, "UK") == pytest.approx(value) == pytest.approx(0.15 + 0.1 * float(zone) + 0.05)      # NA.1 at 100 m
+    assert ground_snow_load("3", 625, "UK") == pytest.approx(1.5)                                                           # + (A - 100) / 525
+    assert snow_parameters("UK")["Ce_topography"] == {"windswept": 1.0, "normal": 1.0, "sheltered": 1.0}
+    assert exceptional_ground_snow(0.5, "UK") == 1.0
+    with pytest.raises(KeyError, match="No snow zone"):
+        ground_snow_load("7", 0, "UK")

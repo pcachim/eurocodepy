@@ -1,0 +1,35 @@
+{
+  "country": "UK",
+  "name": "United Kingdom",
+  "source": "NA to BS EN 1991-1-3:2003 (incorporating corrigendum no. 1, 2007)",
+  "version": "2007",
+  "base": "EU",
+  "loads": {
+    "snow": {
+      "Cesl": 2.0,
+      "Ce": 1.0,
+      "Ct": 1.0,
+      "Ce_topography": {
+        "windswept": 1.0,
+        "normal": 1.0,
+        "sheltered": 1.0
+      },
+      "ground": {
+        "form": "zone_additive",
+        "s_ref": {
+          "1": 0.3,
+          "2": 0.4,
+          "3": 0.5,
+          "4": 0.6,
+          "5": 0.7,
+          "6.5": 0.85
+        },
+        "A_ref": 100.0,
+        "D": 525.0,
+        "max_altitude": 1500.0,
+        "reference": "NA to BS EN 1991-1-3:2003, NA.2.8 (NA.1) and Figure NA.1: sk = [0.15 + (0.1 Z + 0.05)] + (A - 100) / 525 kN/m2, Z the zone of the map, A the altitude in m; the zone is read on the map. Above 1500 m ask the Met Office (NA.2.1)"
+      }
+    }
+  },
+  "editions": {}
+}

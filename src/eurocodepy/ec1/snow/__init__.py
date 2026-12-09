@@ -114,8 +114,11 @@ def exceptional_ground_snow(sk: float, locale: str = "EU") -> float:
 def ground_snow_load(zone: str, altitude: float, locale: str = "PT") -> float:
     """``sk`` (kN/m²) at the ground of a snow ``zone`` at ``altitude`` (m), as the annex gives it.
 
-    The form of the annex (its ``ground`` entry) is ``zone_altitude``: ``sk = Cz [1 + (A / A0)²]``,
-    ``Cz`` of the zone (the Portuguese annex: Z1, Z2, Z3 and A0 = 500 m).
+    The form of the annex (its ``ground`` entry) is one of:
+
+    * ``zone_altitude``: ``sk = Cz [1 + (A / A0)²]``, ``Cz`` of the zone (the Portuguese annex: Z1, Z2, Z3 and A0 = 500 m);
+    * ``zone_additive``: ``sk = s_ref + (A - A_ref) / D``, ``s_ref`` of the zone at the altitude ``A_ref`` (the UK annex, NA.2.8:
+      six zones, ``A_ref`` = 100 m, ``D`` = 525 m).
 
     Raises:
         KeyError: the annex gives no ground snow, or has no such zone.
@@ -125,11 +128,15 @@ def ground_snow_load(zone: str, altitude: float, locale: str = "PT") -> float:
     if not ground:
         msg = f"The annex {locale!r} gives no ground snow load"
         raise KeyError(msg)
-    if ground.get("form") != "zone_altitude":
-        msg = f"Unknown form of the ground snow load of {locale!r}: {ground.get('form')!r}"
+    form = ground.get("form")
+    if form not in ("zone_altitude", "zone_additive"):
+        msg = f"Unknown form of the ground snow load of {locale!r}: {form!r}"
         raise ValueError(msg)
+    table = ground["Cz"] if form == "zone_altitude" else ground["s_ref"]
     key = str(zone).strip().upper()
-    if key not in ground["Cz"]:
-        msg = f"No snow zone {zone!r} in the annex {locale!r}: {', '.join(ground['Cz'])}"
+    if key not in table:
+        msg = f"No snow zone {zone!r} in the annex {locale!r}: {', '.join(table)}"
         raise KeyError(msg)
-    return ground["Cz"][key] * (1.0 + (float(altitude) / ground["A0"]) ** 2)
+    if form == "zone_altitude":
+        return table[key] * (1.0 + (float(altitude) / ground["A0"]) ** 2)
+    return table[key] + (float(altitude) - ground["A_ref"]) / ground["D"]
