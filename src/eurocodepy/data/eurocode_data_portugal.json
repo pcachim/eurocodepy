@@ -5017,7 +5017,7 @@
         "Tmax":40,
         "Alt_Max":805,
         "Alt_Min":0,
-        "ZonaVento":"Zona D"
+        "ZonaVento":"Zona B"
     },
     {
         "ID":144,
@@ -5157,7 +5157,7 @@
         "Tmax":40,
         "Alt_Max":823,
         "Alt_Min":0,
-        "ZonaVento":"Zona D"
+        "ZonaVento":"Zona B"
     },
     {
         "ID":291,

@@ -109,3 +109,27 @@ def roof_snow_load(sk: float, mu: float, ce: float = 1.0, ct: float = 1.0) -> fl
 def exceptional_ground_snow(sk: float, locale: str = "EU") -> float:
     """``sAd = Cesl sk`` (§4.3)."""
     return snow_parameters(locale)["Cesl"] * sk
+
+
+def ground_snow_load(zone: str, altitude: float, locale: str = "PT") -> float:
+    """``sk`` (kN/m²) at the ground of a snow ``zone`` at ``altitude`` (m), as the annex gives it.
+
+    The form of the annex (its ``ground`` entry) is ``zone_altitude``: ``sk = Cz [1 + (A / A0)²]``,
+    ``Cz`` of the zone (the Portuguese annex: Z1, Z2, Z3 and A0 = 500 m).
+
+    Raises:
+        KeyError: the annex gives no ground snow, or has no such zone.
+        ValueError: a form of the annex that is not known here.
+    """
+    ground = snow_parameters(locale).get("ground")
+    if not ground:
+        msg = f"The annex {locale!r} gives no ground snow load"
+        raise KeyError(msg)
+    if ground.get("form") != "zone_altitude":
+        msg = f"Unknown form of the ground snow load of {locale!r}: {ground.get('form')!r}"
+        raise ValueError(msg)
+    key = str(zone).strip().upper()
+    if key not in ground["Cz"]:
+        msg = f"No snow zone {zone!r} in the annex {locale!r}: {', '.join(ground['Cz'])}"
+        raise KeyError(msg)
+    return ground["Cz"][key] * (1.0 + (float(altitude) / ground["A0"]) ** 2)

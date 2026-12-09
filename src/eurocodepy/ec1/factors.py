@@ -49,6 +49,20 @@ def _table() -> dict:
         return json.load(fh)["Actions"]
 
 
+def live_categories_table(locale: str = "EU") -> dict:
+    """The live-load categories of ``locale``: those of its national annex, the
+    recommended ones (``EU``) for an annex that gives none (one with only seismic data)."""
+    tables = dbase.Loads["Live"]["Locale"]
+    key = str(locale).upper()
+    if key in tables:
+        return tables[key]
+    from eurocodepy import annex
+    if key not in annex.available_annexes():
+        msg = f"Unknown locale {locale!r}; expected one of {sorted({*tables, *annex.available_annexes()})}"
+        raise KeyError(msg)
+    return tables["EU"]
+
+
 def _row(entry: dict) -> ActionFactors:
     return ActionFactors(*(float(entry[k]) for k in ActionFactors._fields))
 
@@ -81,7 +95,7 @@ def action_factors(
         raise KeyError(msg)
 
     if name == "live" and category:
-        cats = dbase.Loads["Live"]["Locale"][locale]
+        cats = live_categories_table(locale)
         key = category[0].upper()
         if key not in cats:
             msg = f"Unknown live-load category {category!r}; expected one of {sorted(cats)}"
@@ -132,7 +146,7 @@ def live_load_values(usage: str, locale: str = "EU") -> LiveLoadValues:
             values (``"I"``, ``"J"``) or one that needs its subcategory.
 
     """
-    cats = dbase.Loads["Live"]["Locale"][locale]
+    cats = live_categories_table(locale)
     key = usage.strip().upper()
     entry = cats[key[0]]
     if len(key) > 1:

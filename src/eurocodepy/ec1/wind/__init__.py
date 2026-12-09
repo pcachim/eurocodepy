@@ -11,11 +11,13 @@ from .pressure import (
     I_v as I_v,
     c_o as c_o,
     c_r as c_r,
+    k_r as k_r,
     q_p as q_p,
     s_coef as s_coef,
     v_b as v_b,
     v_m as v_m,
     v_p as v_p,
+    wind_parameters as wind_parameters,
 )
 
 __all__ = [
@@ -24,6 +26,8 @@ __all__ = [
     "s_coef",
     "c_o",
     "c_r",
+    "k_r",
+    "wind_parameters",
     "v_b",
     "v_m",
     "I_v",

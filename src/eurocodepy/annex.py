@@ -24,6 +24,12 @@ What a National Annex changes is a *patch* kept in its own file,
       }
     }
 
+* ``base`` (optional) is the annex this one is a patch of: ``"PT"``, another registered
+  annex, or ``"EU"`` (the recommended values: nothing to take). What the annex does not
+  give is that of its base, value by value (an object is merged, anything else replaced),
+  so ``{"country": "X-1", "base": "PT", "loads": {"wind": {"c_season": 0.9}}}`` is the
+  Portuguese annex with one factor changed. The base is read when the annex is
+  registered, and must be registered before it.
 * ``loads`` is the country data of an action (``wind``, ``seismic``, ``live``): the
   same structure as the ``locale``/``Locale`` entry of the EU data.
 * ``editions.<eurocode>.<edition>`` has the same shape as ``Editions.<eurocode>.<edition>``
@@ -43,7 +49,7 @@ from pathlib import Path
 
 _DIR = Path(__file__).parent / "data" / "national_annexes"
 LOAD_KINDS = ("wind", "seismic", "live", "snow", "thermal")
-_TOP_KEYS = {"country", "name", "source", "version", "loads", "editions"}
+_TOP_KEYS = {"country", "name", "source", "version", "base", "loads", "editions"}
 _registry: dict[str, dict] = {}
 _builtin_read = False
 
@@ -87,6 +93,39 @@ def _validate(data: dict, origin: str) -> str:
     return country
 
 
+def _merge(base: object, over: object) -> object:
+    """``over`` on ``base``: objects are merged key by key, anything else is replaced."""
+    if isinstance(base, dict) and isinstance(over, dict):
+        out = copy.deepcopy(base)
+        for key, value in over.items():
+            out[key] = _merge(out[key], value) if key in out else copy.deepcopy(value)
+        return out
+    return copy.deepcopy(over)
+
+
+def _with_base(data: dict, country: str, origin: str) -> dict:
+    """The annex ``data`` over its ``base`` (registered already; ``EU`` and none: as it is)."""
+    base = data.get("base")
+    if base is None:
+        return data
+    if not isinstance(base, str) or not base.strip():
+        msg = f"{origin}: 'base' must be the code of an annex"
+        raise ValueError(msg)
+    code = _norm(base)
+    if code == country:
+        msg = f"{origin}: an annex cannot be its own base"
+        raise ValueError(msg)
+    if code == "EU":
+        return {**data, "base": "EU"}
+    _read_builtin()
+    if code not in _registry:
+        msg = f"{origin}: the base '{base}' is not a registered annex (available: {['EU', *available_annexes()]})"
+        raise ValueError(msg)
+    parent = _registry[code]
+    merged = {key: _merge(parent.get(key, {}), data.get(key, {})) for key in ("loads", "editions")}
+    return {**data, "base": code, **merged}
+
+
 def _read_builtin() -> None:
     global _builtin_read  # noqa: PLW0603
     if _builtin_read:
@@ -114,6 +153,7 @@ def register_annex(source: str | Path | dict, *, replace: bool = False) -> str:
         with path.open(encoding="utf-8") as fh:
             data = json.load(fh)
     country = _validate(data, origin)
+    data = _with_base(data, country, origin)
     if country in _registry and not replace:
         msg = f"national annex '{country}' is already registered (use replace=True)"
         raise ValueError(msg)

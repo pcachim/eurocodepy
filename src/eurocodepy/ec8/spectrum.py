@@ -91,86 +91,87 @@ def get_spec_params(locale: str, code: str, class_imp: str,  # noqa: PLR0914
     return s_val, a_g, t_b, t_c, t_d
 
 
-def get_spectrum_parameters(code: str, coef_imp: str, soil: str, zone: str) -> tuple:  # noqa: PLR0914
+def seismic_codes() -> dict[str, dict]:
+    """The codes of the spectra of every annex that has a seismic action, the recommended ones (EU) first.
+
+    Each code (``"CEN-1"``, ``"PT-1"``...) is an entry ``Codes`` of the seismic data of an
+    annex: ``{"locale", "type", "name", "zones", "horizontal", "vertical"}``, with ``type`` the
+    key of its tables (``a_gR``, ``Spectrum``, ``ImportanceCoef``, ``avg_ahg``,
+    ``VerticalSpectrum``), ``zones`` the zones as they are written (those of ``a_gR`` unless the
+    annex lists them) and ``horizontal`` and ``vertical`` the tables of the standard they come from.
+    """
+    out = {}
+    locales = dbase.SeismicLoads["Locale"]
+    for locale in sorted(locales, key=lambda c: (c != "EU", c)):
+        data = locales[locale]
+        for code, info in data.get("Codes", {}).items():
+            key = info["type"]
+            out[code] = {"locale": locale, "type": key, "name": info.get("name", code),
+                         "zones": tuple(info.get("zones") or data["a_gR"][key]),
+                         "horizontal": info.get("horizontal", ""), "vertical": info.get("vertical", "")}
+    return out
+
+
+def _code(code: str) -> dict:
+    codes = seismic_codes()
+    name = str(code).upper()
+    if name not in codes:
+        msg = f"Unknown spectrum code {code!r}: {', '.join(codes)}"
+        raise ValueError(msg)
+    return codes[name]
+
+
+def lower_bound_factor(code: str) -> float:
+    """``beta``, the lower bound of the design spectrum (EN 1998-1 sec. 3.2.2.5(4)), of the annex of a code."""
+    info = _code(code)
+    locales = dbase.SeismicLoads["Locale"]
+    return float(locales[info["locale"]].get("beta", locales["EU"]["beta"]))
+
+
+def soil_parameters(code: str, soil: str) -> dict:
+    """``S_max``, ``S_min``, ``a_g1``, ``a_g2``, ``T_B``, ``T_C`` and ``T_D`` of a ground type for a code.
+
+    ``S`` is ``S_max`` for ``ag`` up to ``a_g1``, ``S_min`` from ``a_g2``, linear between.
+    """
+    info = _code(code)
+    table = dbase.SeismicLoads["Locale"][info["locale"]]["Spectrum"][info["type"]]
+    soil = str(soil).upper()
+    if soil not in table:
+        msg = f"Soil {soil} not available for code {code}"
+        raise ValueError(msg)
+    return dict(table[soil])
+
+
+def reference_acceleration(code: str, zone: str) -> float:
+    """``agR`` of a zone of a code, in m/s2 (``"2.1"`` and ``"2_1"`` are the same zone)."""
+    info = _code(code)
+    table = dbase.SeismicLoads["Locale"][info["locale"]]["a_gR"][info["type"]]
+    key = str(zone).replace(".", "_")
+    if key not in table:
+        msg = f"Zone {zone} not available for code {code}: {', '.join(info['zones'])}"
+        raise ValueError(msg)
+    return float(table[key])
+
+
+def get_spectrum_parameters(code: str, coef_imp: str, soil: str, zone: str) -> tuple:
     """Get the spectrum parameters.
 
     Args:
-        code (str): code to be used (CEN-1, CEN-2, PT-1, PT-2, PT-A)
+        code (str): a code of :func:`seismic_codes` (CEN-1, CEN-2, PT-1, PT-2, PT-A...)
                 CEN-1, CEN-2: standard Eurocode spectrums
                 PT-1, PT-2, PT-A: Portuguese National Annex spectrums
                     (PT-1 and PT-2, for continent and Madeira, PT-A for Azores)
-        coef_imp (str): importance coefficient (i, ii, iii, iv)
+        coef_imp (str): importance class (i, ii, iii, iv)
         soil (str): soil type (A, B, C, D, E)
         zone (str): zone (1_1, 1_2, 1_3, 1_4, 1_5, 1_6, 2.1, 2.2, 2.3, 2.4, 2.5, .1g,
-            .2g, .3g, .4g, .5g, .6g, .7g, .8g, .9g, 1_0g)
+            .2g, .3g, .4g, .5g, .6g, .7g, .8g, .9g, 1_0g); a dot and an underscore are the same
 
     Returns:
         list: soil amplification factor, acceleration, T_B, T_C, T_D
 
     """
-    import pandas as pd
-
-    # accelarations
-    a_gr = {"1_1": 2.5, "1_2": 2.0, "1_3": 1.5, "1_4": 1.0, "1_5": 0.6, "1_6": 0.35,
-            "2.1": 2.5, "2.2": 2.0, "2.3": 1.7, "2.4": 1.1, "2.5": 0.8,
-            ".1g": 0.980665, ".2g": 1.96133, ".3g":  2.941995, ".4g": 3.92266,
-            ".5g": 4.903325, ".6g": 5.88399, ".7g": 6.864655, ".8g": 7.84532,
-            ".9g": 8.825985, "1_0g": 9.80665}
-
-    index1 = ["i", "ii", "iii", "iv"]
-    gama_f = {"CEN-1": [0.8, 1.0, 1.2, 1.4],
-            "CEN-2": [0.8, 1.0, 1.2, 1.4],
-            "PT-1": [0.65, 1.0, 1.45, 1.95],
-            "PT-2": [0.75, 1.0, 1.25, 1.5],
-            "PT-A": [0.85, 1.0, 1.15, 1.35]}
-    coefs = pd.DataFrame(gama_f, index=index1)
-
-    coef_imp = str.lower(coef_imp)
-    a_g = a_gr[zone] * coefs.at[coef_imp, code]  # noqa: PD008
-
-    soil = str.upper(soil)
-    index = ["A", "B", "C", "D", "E"]
-    code = str.upper(code)
-    if code == "CEN-1":
-        data = {"S_max": [1.0, 1.2, 1.15, 1.35, 1.4],
-                "T_B": [0.15, 0.15, 0.2, 0.2, 0.15],
-                "T_C": [0.4, 0.5, 0.6, 0.8, 0.5],
-                "T_D": [2.0, 2.0, 2.0, 2.0, 2.0],
-                }
-    elif code == "CEN-2":
-        data = {"S_max": [1.0, 1.35, 1.5, 1.8, 1.6],
-                "T_B": [0.05, 0.05, 0.1, 0.1, 0.05],
-                "T_C": [0.25, 0.25, 0.25, 0.3, 0.25],
-                "T_D": [1.2, 1.2, 1.2, 1.2, 1.2],
-                }
-    elif code in {"PT-2", "PT-A"}:
-        data = {"S_max": [1.0, 1.35, 1.60, 2.0, 1.8],
-                "T_B": [0.1, 0.1, 0.1, 0.1, 0.1],
-                "T_C": [0.25, 0.25, 0.25, 0.3, 0.25],
-                "T_D": [2.0, 2.0, 2.0, 2.0, 2.0],
-                }
-    elif code == "PT-1":
-        data = {"S_max": [1.0, 1.35, 1.60, 2.0, 1.8],
-                "T_B": [0.1, 0.1, 0.1, 0.1, 0.1],
-                "T_C": [0.6, 0.6, 0.6, 0.8, 0.6],
-                "T_D": [2.0, 2.0, 2.0, 2.0, 2.0],
-                }
-    values = pd.DataFrame(data, index=index)
-
-    s_max = values.at[soil, "S_max"]  # noqa: PD008
-
-    if code in {"CEN-1", "CEN-2"} or a_g <= 1.0:
-        s_val = s_max
-    elif a_g >= 4.0:
-        s_val = 1.0
-    else:
-        s_val = s_max - (s_max - 1.0) * (a_g - 1.0) / 3.0
-
-    t_b = values.at[soil, "T_B"]  # noqa: PD008
-    t_c = values.at[soil, "T_C"]  # noqa: PD008
-    t_d = values.at[soil, "T_D"]  # noqa: PD008
-
-    return s_val, a_g, t_b, t_c, t_d
+    info = _code(code)
+    return get_spec_params(info["locale"], info["type"], coef_imp, soil, zone)
 
 
 def calc_spectrum(period: float, a_g: float, s_val: float, q: float,  # noqa: PLR0913, PLR0917
@@ -252,20 +253,15 @@ def calc_elastic_spectrum(period: float, a_g: float, s_val: float,  # noqa: PLR0
     return ag_s * eta * 2.5 * (t_c * t_d / period ** 2)
 
 
-#: Where the vertical spectrum of each code is in the seismic data: (locale, key).
-_VERTICAL_KEYS = {"CEN-1": ("EU", "CEN_1"), "CEN-2": ("EU", "CEN_2"),
-                  "PT-1": ("PT", "PT1"), "PT-2": ("PT", "PT2"), "PT-A": ("PT", "PTA")}
-
-
 def get_vertical_spectrum_parameters(code: str, coef_imp: str, zone: str) -> tuple:
     """Get the parameters of the vertical elastic spectrum, EN 1998-1 sec. 3.2.2.3.
 
-    ``avg/ag``, ``T_B``, ``T_C`` and ``T_D`` are those of Table 3.4 (CEN-1, CEN-2) or
-    of Table NA-3.4 of the Portuguese annex (PT-1, PT-2, PT-A). The vertical spectrum
-    has no soil factor.
+    ``avg/ag``, ``T_B``, ``T_C`` and ``T_D`` are those of the annex of the code (``vertical``
+    of :func:`seismic_codes`: Table 3.4 for CEN-1 and CEN-2, Table NA-3.4 of the Portuguese
+    annex for PT-1, PT-2 and PT-A). The vertical spectrum has no soil factor.
 
     Args:
-        code (str): CEN-1, CEN-2, PT-1, PT-2 or PT-A
+        code (str): a code of :func:`seismic_codes` with a vertical spectrum
         coef_imp (str): importance class (i, ii, iii, iv)
         zone (str): zone, as :func:`get_spectrum_parameters` takes it
 
@@ -276,13 +272,14 @@ def get_vertical_spectrum_parameters(code: str, coef_imp: str, zone: str) -> tup
         ValueError: if the code has no vertical spectrum
 
     """
-    code = str.upper(code)
-    if code not in _VERTICAL_KEYS:
-        msg = f"Code {code} has no vertical spectrum: {', '.join(_VERTICAL_KEYS)}"
+    codes = seismic_codes()
+    info = codes.get(str(code).upper())
+    local = dbase.SeismicLoads["Locale"][info["locale"]] if info else {}
+    key = info["type"] if info else None
+    if key not in local.get("VerticalSpectrum", {}) or key not in local.get("avg_ahg", {}):
+        msg = f"Code {code} has no vertical spectrum: {', '.join(codes)}"
         raise ValueError(msg)
     _, a_g, *_ = get_spectrum_parameters(code, coef_imp, "A", zone)
-    locale, key = _VERTICAL_KEYS[code]
-    local = dbase.SeismicLoads["Locale"][locale]
     shape = local["VerticalSpectrum"][key]
     return a_g * local["avg_ahg"][key], shape["T_B"], shape["T_C"], shape["T_D"]
 

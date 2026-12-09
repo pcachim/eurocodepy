@@ -107,6 +107,19 @@ def c_o(z: float, x: float=0, H: float = 0, Lu: float = 10, Ld: float = 1000) ->
     return 1.0 + 2.0 * s * phi if phi < 0.3 else 1.0 + 0.6 * s
 
 
+def k_r(z_0: float, z_0II: float = 0.05) -> float:
+    """Terrain factor ``k_r = 0.19 (z_0 / z_0,II)^0.07`` (EN 1991-1-4 eq. 4.5)."""
+    return 0.19 * ((z_0 / z_0II) ** 0.07)
+
+
+def wind_parameters(locale: str = "EU") -> dict:
+    """The wind values of an annex (``base_velocity``, ``terrain``, ``cprob``, ``k_I``, ``c_dir``,
+    ``c_season``); the recommended ones where it gives none."""
+    from eurocodepy import dbase
+    table = dbase.Loads["Wind"]["locale"]
+    return {**table["EU"], **table.get(str(locale).strip().upper(), {})}
+
+
 def c_r(z: float, z_min: float, z_0: float, z_0II: float) -> float:
     """Calculate the roughness factor.
 
@@ -120,9 +133,8 @@ def c_r(z: float, z_min: float, z_0: float, z_0II: float) -> float:
         float: the roughness factor
 
     """
-    k_r = 0.19*((z_0/z_0II)**0.07)
     zeff = z if z >= z_min else z_min
-    return k_r * log(zeff/z_0)
+    return k_r(z_0, z_0II) * log(zeff/z_0)
 
 
 def v_b(vb_0: float, c_season: float=1.0, c_dir: float=1.0) -> float:

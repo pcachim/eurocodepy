@@ -23,6 +23,10 @@ from eurocodepy.ec8.spectrum import (
     get_spectrum_parameters as get_spectrum_parameters,
     get_spectrum_user as get_spectrum_user,
     get_vertical_spectrum_parameters as get_vertical_spectrum_parameters,
+    lower_bound_factor as lower_bound_factor,
+    reference_acceleration as reference_acceleration,
+    seismic_codes as seismic_codes,
+    soil_parameters as soil_parameters,
     write_spectrum_ec8 as write_spectrum_ec8,
 )
 
@@ -42,5 +46,9 @@ __all__ = [
     "get_spectrum_parameters",
     "get_spectrum_user",
     "get_vertical_spectrum_parameters",
+    "lower_bound_factor",
+    "reference_acceleration",
+    "seismic_codes",
+    "soil_parameters",
     "write_spectrum_ec8",
 ]

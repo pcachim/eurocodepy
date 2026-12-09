@@ -4579,7 +4579,7 @@
                                     "T_D": 1.2
                                 },
                                 "D": {
-                                    "S_max": 1.88,
+                                    "S_max": 1.8,
                                     "S_min": 1.8,
                                     "a_g1": 1.0,
                                     "a_g2": 4.0,
@@ -4638,9 +4638,18 @@
                                 "1_0g": 9.80665
                             }
                         },
+                        "beta": 0.2,
                         "avg_ahg": {
                             "CEN_1": 0.9,
                             "CEN_2": 0.45
+                        },
+                        "Codes": {
+                            "CEN-1": {"type": "CEN_1", "name": "EN 1998-1, type 1",
+                                      "zones": [".1g", ".2g", ".3g", ".4g", ".5g", ".6g", ".7g", ".8g", ".9g", "1_0g"],
+                                      "horizontal": "EN 1998-1 Table 3.2", "vertical": "EN 1998-1 Table 3.4"},
+                            "CEN-2": {"type": "CEN_2", "name": "EN 1998-1, type 2",
+                                      "zones": [".1g", ".2g", ".3g", ".4g", ".5g", ".6g", ".7g", ".8g", ".9g", "1_0g"],
+                                      "horizontal": "EN 1998-1 Table 3.3", "vertical": "EN 1998-1 Table 3.4"}
                         },
                         "VerticalSpectrum": {
                             "CEN_1": {
@@ -4699,7 +4708,9 @@
                             "K": 0.2,
                             "n": 0.5
                         },
-                        "k_I": 1.0
+                        "k_I": 1.0,
+                        "c_dir": 1.0,
+                        "c_season": 1.0
                     }
                 }
             }

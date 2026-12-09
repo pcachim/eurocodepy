@@ -1,0 +1,222 @@
+{
+  "country": "FR",
+  "name": "France",
+  "source": "NF EN 1998-1/NA (December 2007) and the Arrêté of 22 October 2010 (consolidated), which gives the values the NA leaves to the French Administration",
+  "version": "1",
+  "loads": {
+    "seismic": {
+      "SoilType": {
+        "A": {
+          "desc": "Rock or other rock-like geological formation, including at most 5 m of weaker material at the surface.",
+          "v_s30": ">800",
+          "N_SPT": "-",
+          "C_U": "-"
+        },
+        "B": {
+          "desc": "Deposits of very dense sand, gravel, or very stiff clay, at least several tens of metres in thickness, characterised by a gradual increase of mechanical properties with depth.",
+          "v_s30": "360-800",
+          "N_SPT": ">50",
+          "C_U": ">250"
+        },
+        "C": {
+          "desc": "Deep deposits of dense or medium- dense sand, gravel or stiff clay with thickness from several tens to many hundreds of metres.",
+          "v_s30": "180-360",
+          "N_SPT": "15-50",
+          "C_U": "70-250"
+        },
+        "D": {
+          "desc": "Deposits of loose-to-medium cohesionless soil (with or without some soft cohesive layers), or of predominantly soft-to-firm cohesive soil.",
+          "v_s30": "<180",
+          "N_SPT": "<15",
+          "C_U": "<70"
+        },
+        "E": {
+          "desc": "A soil profile consisting of a surface alluvium layer with vs values of type C or D and thickness varying between about 5 m and 20 m, underlain by stiffer material with vs > 800 m/s.",
+          "v_s30": "-",
+          "N_SPT": "-",
+          "C_U": "-"
+        }
+      },
+      "ImportanceClass": {
+        "i": {
+          "desc": "Category I of the Arrêté of 22 October 2010 (art. 2): buildings with no long human stay."
+        },
+        "ii": {
+          "desc": "Category II: dwellings, offices, buildings open to the public of the 4th and 5th categories, etc."
+        },
+        "iii": {
+          "desc": "Category III: schools, buildings open to the public of the 1st to 3rd categories, health buildings, etc."
+        },
+        "iv": {
+          "desc": "Category IV: buildings vital for civil security, public order, defence, communications, etc."
+        }
+      },
+      "Types": [
+        "FR14",
+        "FR5"
+      ],
+      "Spectrum": {
+        "FR14": {
+          "A": {
+            "S_max": 1.0,
+            "S_min": 1.0,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.03,
+            "T_C": 0.2,
+            "T_D": 2.5
+          },
+          "B": {
+            "S_max": 1.35,
+            "S_min": 1.35,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.05,
+            "T_C": 0.25,
+            "T_D": 2.5
+          },
+          "C": {
+            "S_max": 1.5,
+            "S_min": 1.5,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.06,
+            "T_C": 0.4,
+            "T_D": 2.0
+          },
+          "D": {
+            "S_max": 1.6,
+            "S_min": 1.6,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.1,
+            "T_C": 0.6,
+            "T_D": 1.5
+          },
+          "E": {
+            "S_max": 1.8,
+            "S_min": 1.8,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.08,
+            "T_C": 0.45,
+            "T_D": 1.25
+          }
+        },
+        "FR5": {
+          "A": {
+            "S_max": 1.0,
+            "S_min": 1.0,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.15,
+            "T_C": 0.4,
+            "T_D": 2.0
+          },
+          "B": {
+            "S_max": 1.2,
+            "S_min": 1.2,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.15,
+            "T_C": 0.5,
+            "T_D": 2.0
+          },
+          "C": {
+            "S_max": 1.15,
+            "S_min": 1.15,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.2,
+            "T_C": 0.6,
+            "T_D": 2.0
+          },
+          "D": {
+            "S_max": 1.35,
+            "S_min": 1.35,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.2,
+            "T_C": 0.8,
+            "T_D": 2.0
+          },
+          "E": {
+            "S_max": 1.4,
+            "S_min": 1.4,
+            "a_g1": 1.0,
+            "a_g2": 4.0,
+            "T_B": 0.15,
+            "T_C": 0.5,
+            "T_D": 2.0
+          }
+        }
+      },
+      "ImportanceCoef": {
+        "FR14": {
+          "i": 0.8,
+          "ii": 1.0,
+          "iii": 1.2,
+          "iv": 1.4
+        },
+        "FR5": {
+          "i": 0.8,
+          "ii": 1.0,
+          "iii": 1.2,
+          "iv": 1.4
+        }
+      },
+      "a_gR": {
+        "FR14": {
+          "1": 0.4,
+          "2": 0.7,
+          "3": 1.1,
+          "4": 1.6
+        },
+        "FR5": {
+          "5": 3.0
+        }
+      },
+      "beta": 0.2,
+      "avg_ahg": {
+        "FR14": 0.9,
+        "FR5": 0.8
+      },
+      "VerticalSpectrum": {
+        "FR14": {
+          "T_B": 0.03,
+          "T_C": 0.2,
+          "T_D": 2.5
+        },
+        "FR5": {
+          "T_B": 0.15,
+          "T_C": 0.4,
+          "T_D": 2.0
+        }
+      },
+      "Codes": {
+        "FR-1-4": {
+          "type": "FR14",
+          "name": "France, seismic zones 1 to 4",
+          "zones": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "horizontal": "Arrêté du 22 octobre 2010, art. 4 II a), d), e) (zones 1 to 4)",
+          "vertical": "Arrêté du 22 octobre 2010, art. 4 II c), as amended on 19 July 2011 (zones 1 to 4)"
+        },
+        "FR-5": {
+          "type": "FR5",
+          "name": "France, seismic zone 5 (Antilles)",
+          "zones": [
+            "5"
+          ],
+          "horizontal": "Arrêté du 22 octobre 2010, art. 4 II a), d), e) (zone 5)",
+          "vertical": "Arrêté du 22 octobre 2010, art. 4 II c), as amended on 19 July 2011 (zone 5)"
+        }
+      }
+    }
+  },
+  "editions": {}
+}

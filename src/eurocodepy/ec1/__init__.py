@@ -26,6 +26,7 @@ from .factors import (
     ActionFactors as ActionFactors,
     LiveLoadValues as LiveLoadValues,
     action_factors as action_factors,
+    live_categories_table as live_categories_table,
     live_load_values as live_load_values,
 )
 from .forces import BaseForce as BaseForce
@@ -38,6 +39,7 @@ __all__ = [
     "ActionFactors",
     "action_factors",
     "LiveLoadValues",
+    "live_categories_table",
     "live_load_values",
     "utils",
     "combos",
