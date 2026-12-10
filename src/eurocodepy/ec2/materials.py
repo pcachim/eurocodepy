@@ -1166,13 +1166,15 @@ def sigma_c(epsilon: float | np.ndarray, conc: Concrete,
         eps_c2 = conc.eps_c2
         eps_cu2 = conc.eps_cu2
         n = conc.n
+        # EN 1992-1-1 (3.17): sigma_c = fcd (1 - (1 - eps/eps_c2)^n) up to eps_c2 (2 x - x^2 only when n = 2, up to C50/60); none in tension
+        ratio = np.clip(epsilon / eps_c2, 0.0, 1.0)
         sigc = np.where(
-            epsilon <= eps_c2,
-            conc.fcd * (2 * (epsilon / eps_c2) - (epsilon / eps_c2) ** n),
+            epsilon <= 0.0,
+            0.0,
             np.where(
-                epsilon <= eps_cu2,
-                conc.fcd,
-                0.0,
+                epsilon <= eps_c2,
+                conc.fcd * (1.0 - (1.0 - ratio) ** n),
+                np.where(epsilon <= eps_cu2, conc.fcd, 0.0),
                 ),
             )
     elif method is ConcreteStressCurve.Rectangle:

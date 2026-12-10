@@ -4,6 +4,8 @@ Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licen
 GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
+### Fixed
+- **`ec2.materials.sigma_c`, the parabola-rectangle**: the parabola is that of EN 1992-1-1 (3.17), `fcd (1 - (1 - eps/eps_c2)^n)`; it was `fcd (2 eps/eps_c2 - (eps/eps_c2)^n)`, which is the same only for n = 2 (up to C50/60) and, for the high-strength classes, neither reached fcd at eps_c2 nor started with the right slope. A strain of tension gives no stress (it gave a negative one, or nan for n not whole).
 ### Added
 - **`ec1.wind.pitched`: monopitch and duopitch roofs** (EN 1991-1-4 §7.2.4 and §7.2.5): the zones of Figs. 7.7 and 7.8 (`mono_roof_zones`, `duo_roof_zones`) and the coefficients of Tables 7.3a, 7.3b, 7.4a and 7.4b (`roof_cpe`, data in `wind_pitched_roofs.json`, checked against NP EN 1991-1-4:2010), with the arrangements of signs where the table gives both (`variants`, never mixed in one face) and the interpolation between values of the same sign.
 - **`ec1.wind.dynamic`: the structural factor `cs cd`** (EN 1991-1-4 §6 and Annexes B and F): `cscd_is_one` (the criteria of §6.2(1), note 1), `cscd_annex_b` (the detailed procedure: `L(z)`, `B²`, `R²`, `ν`, `kp` and `cs cd`, for a structure that vibrates in its fundamental mode along the wind), `fundamental_frequency` (`n1 = 46 / h`, F.2) and `STRUCTURAL_DAMPING` (table F.2). The aerodynamic damping `delta_a` is left out, on the safe side.
