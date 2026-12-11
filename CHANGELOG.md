@@ -3,7 +3,7 @@
 Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licensed under the
 GNU Lesser General Public License v3.0 or later.
 
-## Unreleased
+## 2027.1.1 — 2026-12-11
 ### Fixed
 - **`ec2.materials.sigma_c`, the parabola-rectangle**: the parabola is that of EN 1992-1-1 (3.17), `fcd (1 - (1 - eps/eps_c2)^n)`; it was `fcd (2 eps/eps_c2 - (eps/eps_c2)^n)`, which is the same only for n = 2 (up to C50/60) and, for the high-strength classes, neither reached fcd at eps_c2 nor started with the right slope. A strain of tension gives no stress (it gave a negative one, or nan for n not whole).
 ### Added
