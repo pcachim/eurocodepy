@@ -263,7 +263,7 @@ class Loads(UserDict):
         for item in climatic:
             variable_loads = list(chain(live_loads, item, other_loads))
 
-            for j, name in enumerate(variable_loads):  # noqa: B007
+            for j in range(len(variable_loads) or 1):          # once also without variable loads
                 combo = LoadCombination(
                     name="ULS: ",
                     combotype=CombinationType.ULS,
@@ -285,7 +285,7 @@ class Loads(UserDict):
                     combo.name += f"+{factor:.2f}_{_name}"
                     combo.factors[load.name] = (load, round(factor, 3))
 
-                if combo.name not in combinations:
+                if combo.factors and combo.name not in combinations:
                     combinations[combo.name] = combo
 
         # Seismic loads combinations
@@ -339,7 +339,7 @@ class Loads(UserDict):
         for item in climatic:
             variable_loads = list(chain(live_loads, item, other_loads))
 
-            for j in range(len(variable_loads)):
+            for j in range(len(variable_loads) or 1):          # once also without variable loads
                 combo = LoadCombination(
                     name="SLS-K: ",
                     combotype=CombinationType.SLS_K,
@@ -361,14 +361,14 @@ class Loads(UserDict):
                     combo.name += f"+{factor:.2f}_{_name}"
                     combo.factors[load.name] = (load, round(factor, 3))
 
-                if combo.name not in combinations:
+                if combo.factors and combo.name not in combinations:
                     combinations[combo.name] = combo
 
         # Frequent loads combinations
         for item in climatic:
             variable_loads = list(chain(live_loads, item, other_loads))
 
-            for j, __name in enumerate(variable_loads):
+            for j in range(len(variable_loads) or 1):
                 combo = LoadCombination(
                     name="SLS-FR: ",
                     combotype=CombinationType.SLS_FR,
@@ -390,36 +390,35 @@ class Loads(UserDict):
                     combo.name += f"+{factor:.2f}_{_name}"
                     combo.factors[load.name] = (load, round(factor, 3))
 
-                if combo.name not in combinations:
+                if combo.factors and combo.name not in combinations:
                     combinations[combo.name] = combo
 
         # Quasi-permanent loads combinations
         for item in climatic:
             variable_loads = list(chain(live_loads, item, other_loads))
 
-            for __name in variable_loads:
-                combo = LoadCombination(
-                    name="SLS-QP: ",
-                    combotype=CombinationType.SLS_QP,
-                    factors={})
+            combo = LoadCombination(
+                name="SLS-QP: ",
+                combotype=CombinationType.SLS_QP,
+                factors={})
 
-                for _name in perm_loads:
-                    perm_load = self.data[_name]
-                    factor = 1.0
-                    if abs(factor) < COMBO_TOLERANCE:
-                        continue
-                    combo.name += f"+{factor:.2f}_{_name}"
-                    combo.factors[_name] = (perm_load, factor)
+            for _name in perm_loads:
+                perm_load = self.data[_name]
+                factor = 1.0
+                if abs(factor) < COMBO_TOLERANCE:
+                    continue
+                combo.name += f"+{factor:.2f}_{_name}"
+                combo.factors[_name] = (perm_load, factor)
 
-                for _name in variable_loads:
-                    load = self.data[_name]
-                    factor = load.psi2
-                    if abs(factor) < COMBO_TOLERANCE:
-                        continue
-                    combo.name += f"+{factor:.2f}_{_name}"
-                    combo.factors[load.name] = (load, round(factor, 3))
+            for _name in variable_loads:
+                load = self.data[_name]
+                factor = load.psi2
+                if abs(factor) < COMBO_TOLERANCE:
+                    continue
+                combo.name += f"+{factor:.2f}_{_name}"
+                combo.factors[load.name] = (load, round(factor, 3))
 
-            if combo.name not in combinations:
+            if combo.factors and combo.name not in combinations:
                 combinations[combo.name] = combo
 
         return combinations
