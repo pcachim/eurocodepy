@@ -247,7 +247,7 @@ wheels = [
 
 [[package]]
 name = "eurocodepy"
-version = "2027.1.2"
+version = "2027.1.4"
 source = { editable = "." }
 dependencies = [
     { name = "marimo" },
