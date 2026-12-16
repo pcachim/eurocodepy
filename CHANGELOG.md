@@ -3,6 +3,11 @@
 Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licensed under the
 GNU Lesser General Public License v3.0 or later.
 
+## Unreleased
+### Added
+- **`ec7.partial_factors(annex)` and `ec7.design_factors(limit_state, situation, annex, approach)`**: the partial factors of EN 1997-1 Annex A (actions, soil parameters and resistances of spread foundations, retaining structures, slopes, piles and anchorages), the correlation factors of Tables A.9 to A.11 and the model factors, for persistent, accidental and seismic (EN 1998-5 3.1(3)) design situations; data in `Editions.ec7` of `eurocodes.json`.
+- **Portuguese annex of EN 1997-1** (`annex="PT"`): design approach 1 only, the accidental factors of Tables NA.I to NA.III, also used in seismic situations (NP EN 1998-5 NA), `ξ1` of Table NA-A.9, the model factors 1.5 (piles from ground parameters) and 1.1 (uplift with seepage) and the 1.5 of NA-11.5.1 for slopes where it controls serviceability.
+
 ## 2027.1.2 — 2026-12-12
 ### Fixed
 - **`ec1.combos`: permanent actions only.** The ULS and SLS generators work with no variable actions (the SLS one raised `UnboundLocalError`), and leave

@@ -2,6 +2,450 @@
     "Eurocodes": {
         "version": "2026.1.3",
         "Editions": {
+            "ec7": {
+                "2004": {
+                    "default": true,
+                    "source": "EN 1997-1:2004+A1:2013, Annex A (recommended values); seismic: EN 1998-5:2004, 3.1(3)",
+                    "partial_factors": {
+                        "design_approaches": [
+                            "DA1",
+                            "DA2",
+                            "DA3"
+                        ],
+                        "actions": {
+                            "A1": {
+                                "g_unf": 1.35,
+                                "g_fav": 1.0,
+                                "q_unf": 1.5,
+                                "q_fav": 0.0
+                            },
+                            "A2": {
+                                "g_unf": 1.0,
+                                "g_fav": 1.0,
+                                "q_unf": 1.3,
+                                "q_fav": 0.0
+                            },
+                            "EQU": {
+                                "g_unf": 1.1,
+                                "g_fav": 0.9,
+                                "q_unf": 1.5,
+                                "q_fav": 0.0
+                            },
+                            "UPL": {
+                                "g_unf": 1.0,
+                                "g_fav": 0.9,
+                                "q_unf": 1.5,
+                                "q_fav": 0.0
+                            },
+                            "HYD": {
+                                "g_unf": 1.35,
+                                "g_fav": 0.9,
+                                "q_unf": 1.5,
+                                "q_fav": 0.0
+                            },
+                            "ACC_EQU": {
+                                "g_unf": 1.0,
+                                "g_fav": 1.0,
+                                "q_unf": 1.0,
+                                "q_fav": 0.0
+                            },
+                            "ACC_STR": {
+                                "g_unf": 1.0,
+                                "g_fav": 1.0,
+                                "q_unf": 1.0,
+                                "q_fav": 0.0
+                            },
+                            "ACC_UPL": {
+                                "g_unf": 1.0,
+                                "g_fav": 1.0,
+                                "q_unf": 1.0,
+                                "q_fav": 0.0
+                            },
+                            "ACC_HYD": {
+                                "g_unf": 1.0,
+                                "g_fav": 1.0,
+                                "q_unf": 1.0,
+                                "q_fav": 0.0
+                            }
+                        },
+                        "materials": {
+                            "M1": {
+                                "phi": 1.0,
+                                "c": 1.0,
+                                "cu": 1.0,
+                                "qu": 1.0,
+                                "gamma": 1.0
+                            },
+                            "M2": {
+                                "phi": 1.25,
+                                "c": 1.25,
+                                "cu": 1.4,
+                                "qu": 1.4,
+                                "gamma": 1.0
+                            },
+                            "EQU": {
+                                "phi": 1.25,
+                                "c": 1.25,
+                                "cu": 1.4,
+                                "qu": 1.4,
+                                "gamma": 1.0
+                            },
+                            "UPL": {
+                                "phi": 1.25,
+                                "c": 1.25,
+                                "cu": 1.4
+                            },
+                            "ACC_EQU": {
+                                "phi": 1.0,
+                                "c": 1.0,
+                                "cu": 1.0,
+                                "qu": 1.0,
+                                "gamma": 1.0
+                            },
+                            "ACC_STR": {
+                                "phi": 1.0,
+                                "c": 1.0,
+                                "cu": 1.0,
+                                "qu": 1.0,
+                                "gamma": 1.0
+                            },
+                            "ACC_UPL": {
+                                "phi": 1.0,
+                                "c": 1.0,
+                                "cu": 1.0
+                            },
+                            "SEISMIC_EQU": {
+                                "phi": 1.25,
+                                "c": 1.25,
+                                "cu": 1.4,
+                                "qu": 1.4,
+                                "gamma": 1.0,
+                                "tau_cy": 1.25
+                            },
+                            "SEISMIC_STR": {
+                                "phi": 1.25,
+                                "c": 1.25,
+                                "cu": 1.4,
+                                "qu": 1.4,
+                                "gamma": 1.0,
+                                "tau_cy": 1.25
+                            },
+                            "SEISMIC_UPL": {
+                                "phi": 1.25,
+                                "c": 1.25,
+                                "cu": 1.4,
+                                "tau_cy": 1.25
+                            }
+                        },
+                        "resistances": {
+                            "spread": {
+                                "R1": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0
+                                },
+                                "R2": {
+                                    "bearing": 1.4,
+                                    "sliding": 1.1
+                                },
+                                "R3": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0
+                                }
+                            },
+                            "retaining": {
+                                "R1": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0,
+                                    "earth": 1.0
+                                },
+                                "R2": {
+                                    "bearing": 1.4,
+                                    "sliding": 1.1,
+                                    "earth": 1.4
+                                },
+                                "R3": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0,
+                                    "earth": 1.0
+                                }
+                            },
+                            "slope": {
+                                "R1": {
+                                    "ground": 1.0
+                                },
+                                "R2": {
+                                    "ground": 1.1
+                                },
+                                "R3": {
+                                    "ground": 1.0
+                                }
+                            },
+                            "pile_driven": {
+                                "R1": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.25
+                                },
+                                "R2": {
+                                    "base": 1.1,
+                                    "shaft": 1.1,
+                                    "total": 1.1,
+                                    "tension": 1.15
+                                },
+                                "R3": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.1
+                                },
+                                "R4": {
+                                    "base": 1.3,
+                                    "shaft": 1.3,
+                                    "total": 1.3,
+                                    "tension": 1.6
+                                }
+                            },
+                            "pile_bored": {
+                                "R1": {
+                                    "base": 1.25,
+                                    "shaft": 1.0,
+                                    "total": 1.15,
+                                    "tension": 1.25
+                                },
+                                "R2": {
+                                    "base": 1.1,
+                                    "shaft": 1.1,
+                                    "total": 1.1,
+                                    "tension": 1.15
+                                },
+                                "R3": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.1
+                                },
+                                "R4": {
+                                    "base": 1.6,
+                                    "shaft": 1.3,
+                                    "total": 1.5,
+                                    "tension": 1.6
+                                }
+                            },
+                            "pile_cfa": {
+                                "R1": {
+                                    "base": 1.1,
+                                    "shaft": 1.0,
+                                    "total": 1.1,
+                                    "tension": 1.25
+                                },
+                                "R2": {
+                                    "base": 1.1,
+                                    "shaft": 1.1,
+                                    "total": 1.1,
+                                    "tension": 1.15
+                                },
+                                "R3": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.1
+                                },
+                                "R4": {
+                                    "base": 1.45,
+                                    "shaft": 1.3,
+                                    "total": 1.4,
+                                    "tension": 1.6
+                                }
+                            },
+                            "anchor": {
+                                "R1": {
+                                    "temporary": 1.1,
+                                    "permanent": 1.1
+                                },
+                                "R2": {
+                                    "temporary": 1.1,
+                                    "permanent": 1.1
+                                },
+                                "R3": {
+                                    "temporary": 1.0,
+                                    "permanent": 1.0
+                                },
+                                "R4": {
+                                    "temporary": 1.1,
+                                    "permanent": 1.1
+                                }
+                            },
+                            "upl": {
+                                "pile_tension": 1.4,
+                                "anchor": 1.4
+                            },
+                            "accidental": {
+                                "spread": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0
+                                },
+                                "retaining": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0,
+                                    "earth": 1.0
+                                },
+                                "slope": {
+                                    "ground": 1.0
+                                },
+                                "pile_driven": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.0
+                                },
+                                "pile_bored": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.0
+                                },
+                                "pile_cfa": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.0
+                                },
+                                "anchor": {
+                                    "temporary": 1.0,
+                                    "permanent": 1.0
+                                },
+                                "upl": {
+                                    "pile_tension": 1.0,
+                                    "anchor": 1.0
+                                }
+                            },
+                            "seismic": {
+                                "spread": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0
+                                },
+                                "retaining": {
+                                    "bearing": 1.0,
+                                    "sliding": 1.0,
+                                    "earth": 1.0
+                                },
+                                "slope": {
+                                    "ground": 1.0
+                                },
+                                "pile_driven": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.0
+                                },
+                                "pile_bored": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.0
+                                },
+                                "pile_cfa": {
+                                    "base": 1.0,
+                                    "shaft": 1.0,
+                                    "total": 1.0,
+                                    "tension": 1.0
+                                },
+                                "anchor": {
+                                    "temporary": 1.0,
+                                    "permanent": 1.0
+                                },
+                                "upl": {
+                                    "pile_tension": 1.0,
+                                    "anchor": 1.0
+                                }
+                            }
+                        },
+                        "correlation": {
+                            "static_tests": {
+                                "n": [
+                                    1,
+                                    2,
+                                    3,
+                                    4,
+                                    5
+                                ],
+                                "xi1": [
+                                    1.4,
+                                    1.3,
+                                    1.2,
+                                    1.1,
+                                    1.0
+                                ],
+                                "xi2": [
+                                    1.4,
+                                    1.2,
+                                    1.05,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "ground_tests": {
+                                "n": [
+                                    1,
+                                    2,
+                                    3,
+                                    4,
+                                    5,
+                                    7,
+                                    10
+                                ],
+                                "xi3": [
+                                    1.4,
+                                    1.35,
+                                    1.33,
+                                    1.31,
+                                    1.29,
+                                    1.27,
+                                    1.25
+                                ],
+                                "xi4": [
+                                    1.4,
+                                    1.27,
+                                    1.23,
+                                    1.2,
+                                    1.15,
+                                    1.12,
+                                    1.08
+                                ]
+                            },
+                            "dynamic_tests": {
+                                "n": [
+                                    2,
+                                    5,
+                                    10,
+                                    15,
+                                    20
+                                ],
+                                "xi5": [
+                                    1.6,
+                                    1.5,
+                                    1.45,
+                                    1.42,
+                                    1.4
+                                ],
+                                "xi6": [
+                                    1.5,
+                                    1.35,
+                                    1.3,
+                                    1.25,
+                                    1.25
+                                ]
+                            }
+                        },
+                        "model_factors": {
+                            "pile_ground_parameters": 1.0,
+                            "uplift_seepage": 1.0
+                        },
+                        "slope_serviceability": null
+                    }
+                }
+            },
             "ec2": {
                 "2004": {
                     "default": true

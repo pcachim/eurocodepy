@@ -16,6 +16,10 @@ from .materials import (
     SoilSurcharge as SoilSurcharge,
     get_soil_seismic_parameters as get_soil_seismic_parameters,
 )
+from .partial_factors import (
+    design_factors as design_factors,
+    partial_factors as partial_factors,
+)
 
 __all__ = [
     "Soil",
@@ -24,5 +28,7 @@ __all__ = [
     "SoilSafetyFactorsEnum",
     "SoilSeismicParameters",
     "SoilSurcharge",
+    "design_factors",
     "get_soil_seismic_parameters",
+    "partial_factors",
 ]
