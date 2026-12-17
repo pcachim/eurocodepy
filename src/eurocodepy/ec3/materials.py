@@ -11,6 +11,7 @@ import numpy as np
 
 from eurocodepy import dbase
 from eurocodepy._compat import StrEnum
+from eurocodepy.ec3 import bolts as bolt_rules, welds as weld_rules
 
 
 def extract_steel_from_str(s):  # noqa: ANN201, D103
@@ -890,15 +891,9 @@ class BoltedConnection:
             float: shear strength
 
         """
-        if threaded:
-            # Table 3.4: threaded shear plane, αv = 0.6 for 4.6, 5.6 and 8.8; 0.5 for 4.8, 5.8, 6.8 and 10.9
-            # (the other grades are outside the table: the lower value is used)
-            alpha_v = 0.6 if self.bolt.steel in {"4.6", "5.6", "8.8"} else 0.5
-            area = self.bolt.Athread
-        else:
-            alpha_v = 0.6
-            area = self.bolt.A
-        return np.round(alpha_v * self.bolt.fub * area / self.bolt.gamma_M2 / 10.0, 2)
+        area = self.bolt.Athread if threaded else self.bolt.A          # cm²
+        return np.round(bolt_rules.shear_resistance(self.bolt.fub, 100.0 * area, self.bolt.steel, threaded,
+                                                    self.bolt.gamma_M2), 2)
 
     def Fb_Rd(self) -> float | tuple:  # noqa: N802
         """Return bearing strength (EN 1993-1-8, Table 3.4): the smaller of the two plates.
@@ -910,13 +905,10 @@ class BoltedConnection:
             float: bearing strength [kN]
 
         """
-        ad = min(self.e1 / (3 * self.d0), self.p1 / (3 * self.d0) - 1.0 / 4.0)
-        k1 = min(2.8 * self.e2 / self.d0 - 1.7, 1.4 * self.p2 / self.d0 - 1.7, 2.5)
-        resistances = []
-        for plate in (self.outer_steel_plate, self.inner_steel_plate):
-            fu = plate.steel.fuk
-            ab = min(ad, self.bolt.fub / fu, 1.0)
-            resistances.append(k1 * ab * fu * self.bolt.d * plate.thickness / self.bolt.gamma_M2 / 1000.0)
+        resistances = [
+            bolt_rules.bearing_resistance(self.bolt.d, plate.thickness, self.d0, plate.steel.fuk, self.bolt.fub,
+                                          e1=self.e1, p1=self.p1, e2=self.e2, p2=self.p2, gamma_m2=self.bolt.gamma_M2)
+            for plate in (self.outer_steel_plate, self.inner_steel_plate)]
         return np.round(min(resistances), 2)
 
     def Ft_Rd(self, countersunk: bool = False) -> float:  # noqa: N802
@@ -929,9 +921,8 @@ class BoltedConnection:
             float: tensile strength
 
         """
-        k2 = 0.63 if countersunk else 0.9               # Table 3.4
-        return np.round(k2 * self.bolt.fub * self.bolt.Athread /
-                        self.bolt.gamma_M2 / 10.0, 2)
+        return np.round(bolt_rules.tension_resistance(self.bolt.fub, 100.0 * self.bolt.Athread, countersunk,
+                                                      self.bolt.gamma_M2), 2)
 
     def Bp_Rd(self) -> float:
         """Return punching strength of the bolt.
@@ -941,8 +932,8 @@ class BoltedConnection:
 
         """
         t = min(self.outer_steel_plate.thickness, self.inner_steel_plate.thickness)
-        return np.round(0.6 * np.pi * self.bolt.dnut * self.outer_steel_plate.steel.fuk *
-                    t / self.bolt.gamma_M2 / 10.0, 2)
+        return np.round(bolt_rules.punching_resistance(self.bolt.dnut, t, self.outer_steel_plate.steel.fuk,
+                                                       self.bolt.gamma_M2), 2)
 
     def check(self, Fv_Ed: np.ndarray, Ft_Ed: np.ndarray | None,  # noqa: N803
                 threaded: bool = True, countersunk: bool = False) -> dict:  # noqa: FBT001, FBT002
@@ -1402,7 +1393,7 @@ class Weld:
         self.gamma_M0 = dbase.SteelParams["gamma_M0"]  # Partial safety factor
         self.gamma_M1 = dbase.SteelParams["gamma_M1"]  # Partial safety factor
         self.gamma_M2 = dbase.SteelParams["gamma_M2"]  # Partial safety factor
-        self.fv_wd = self.fu / (np.sqrt(3.0) * self.gamma_M2 * self.beta_w)
+        self.fv_wd = weld_rules.design_shear_strength(self.fu, self.beta_w, self.gamma_M2)
         # Fillet width for shear full strength (should be mukltiplied by t)
         self.a_full_shear = 0.7 * self.fy / self.gamma_M0 / self.fv_wd  
         # Fillet width for tension full strength (should be mukltiplied by t)

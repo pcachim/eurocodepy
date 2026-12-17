@@ -4,6 +4,9 @@ Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licen
 GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
+### Added
+- **`ec3.bolts`**: resistance of one bolt to EN 1993-1-8, 2005 and 2024: shear, bearing, tension, punching, shear with tension, preload, slip, long joints, packings and spacing limits.
+- **`ec3.welds`**: welds to EN 1993-1-8, 2005 and 2024: correlation factor, directional and simplified methods, stresses on the throat, filler metal of another strength, effective length and long joints.
 
 ## 2027.1.4 — 2026-12-16
 ### Added

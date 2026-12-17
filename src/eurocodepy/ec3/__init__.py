@@ -10,8 +10,10 @@ It includes properties for different steel grades and types, profile classes
 
 from eurocodepy import dbase as dbase
 from eurocodepy.ec3 import (
+    bolts as bolts,
     classification as classification,
     materials as materials,
+    welds as welds,
 )
 from eurocodepy.ec3.classification import (
     SectionClass as SectionClass,
@@ -55,8 +57,10 @@ from eurocodepy.ec3.materials import (
 
 __all__ = [
     "dbase",
+    "bolts",
     "classification",
     "materials",
+    "welds",
     "SectionClass",
     "ClassificationResult",
     "EffectiveProperties",
