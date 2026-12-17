@@ -646,7 +646,7 @@
                     "punch_params": {
                         "_clause": "EN 1992-1-1:2023 \u00a78.4.3/\u00a78.4.4",
                         "dmax": 20.0,
-                        "eta_sys": 1.5
+                        "eta_sys": 0.0
                     },
                     "detailing": {
                         "_clause": "EN 1992-1-1:2023 Tables 12.1-12.4 (NDP). Factors of d, h, As,req,span, ...; lengths in m, diameters in mm",
