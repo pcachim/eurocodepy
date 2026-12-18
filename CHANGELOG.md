@@ -7,6 +7,10 @@ GNU Lesser General Public License v3.0 or later.
 ### Added
 - **`ec3.bolts`**: resistance of one bolt to EN 1993-1-8, 2005 and 2024: shear, bearing, tension, punching, shear with tension, preload, slip, long joints, packings and spacing limits.
 - **`ec3.welds`**: welds to EN 1993-1-8, 2005 and 2024: correlation factor, directional and simplified methods, stresses on the throat, filler metal of another strength, effective length and long joints.
+- **More steel sections** (ArcelorMittal catalogue, 2009; lengths in cm, areas in cm², inertias in cm⁴, resistances for S235 with γM0 = 1.0, as the I table):
+  - European, next to `SteelIProfiles`, `SteelRHSProfiles`, `SteelSHSProfiles` and `SteelCHSProfiles`: `SteelIPNProfiles`, `SteelHLProfiles`, `SteelHDProfiles`, `SteelHPProfiles`, `SteelUPEProfiles`, `SteelUPNProfiles`, `SteelUProfiles` (commercial channels), `SteelEqualAngleProfiles`, `SteelUnequalAngleProfiles`, `SteelTProfiles` and `SteelIOtherProfiles` (the IPE A, AA, O and R, IPE 750, HE AA, HE C and the heavy HE that `SteelIProfiles` does not have).
+  - Other countries, one file and one dictionary each, with the tables in `["families"]`: `SteelProfilesGB` (UB, J, UC, UBP, PFC, CH), `SteelProfilesUS` (W, S, HP, C, MC, L; `Section` is the imperial designation and `Metric` the metric one), `SteelProfilesRU` (HG, UE) and `SteelProfilesJP` (H).
+  - The values have the three significant figures of the catalogue; the 90 sections of `SteelIProfiles` were found again in it and agree to 3 % (except It and Iw, up to 4 %).
 
 ## 2027.1.4 — 2026-12-16
 ### Added

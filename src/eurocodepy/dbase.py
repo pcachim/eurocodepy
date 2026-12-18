@@ -36,6 +36,11 @@ Available Variables:
 - ConcreteGrades, SteelGrades, TimberGrades, ReinforcementGrades, PrestressGrades, BoltGrades: Grade sub-databases.
 - ConcreteParams, SteelParams, TimberParams, ReinforcementParams, PrestressParams: Parameter sub-databases.
 - SteelIProfiles, SteelSHSProfiles, SteelRHSProfiles, SteelCHSProfiles: Steel profile databases.
+- SteelIPNProfiles, SteelHLProfiles, SteelHDProfiles, SteelHPProfiles, SteelUPEProfiles, SteelUPNProfiles, SteelUProfiles,
+  SteelEqualAngleProfiles, SteelUnequalAngleProfiles, SteelTProfiles, SteelIOtherProfiles: the other European steel sections
+  (ArcelorMittal catalogue); lengths in cm, areas in cm², inertias in cm⁴.
+- SteelProfilesGB, SteelProfilesUS, SteelProfilesRU, SteelProfilesJP: the sections of Great Britain, the United States,
+  Russia and Japan, one dictionary each (``["families"]`` has the tables).
 - Loads, WindLoads, DeadLoads, SeismicLoads: Load sub-databases.
 
 Note:
@@ -71,6 +76,21 @@ with prof_name.open(encoding="utf-8") as f:
 prof_name = base_path / "chs_profiles_euro.json"
 with prof_name.open(encoding="utf-8") as f:
     db["SteelProfiles"]["EuroCHS"] = json.loads(f.read())
+# The other European sections, one file each: key of ``db["SteelProfiles"]`` -> file.
+_EURO_PROFILE_FILES = {
+    "EuroIPN": "ipn_profiles_euro.json", "EuroHL": "hl_profiles_euro.json", "EuroHD": "hd_profiles_euro.json",
+    "EuroHP": "hp_profiles_euro.json", "EuroUPE": "upe_profiles_euro.json", "EuroUPN": "upn_profiles_euro.json",
+    "EuroU": "u_profiles_euro.json", "EuroL": "l_profiles_euro.json", "EuroLU": "lu_profiles_euro.json",
+    "EuroT": "t_profiles_euro.json", "EuroIOther": "i_other_profiles_euro.json",
+}
+for _key, _file in _EURO_PROFILE_FILES.items():
+    with (base_path / _file).open(encoding="utf-8") as f:
+        db["SteelProfiles"][_key] = json.loads(f.read())
+# The sections of other countries, one file each (GB, US, RU, JP): ``db["SteelProfiles"][country]`` is the file, its
+# ``families`` hold the tables (``GB``: UB, J, UC, UBP, PFC, CH; ``US``: W, S, HP, C, MC, L; ``RU``: HG, UE; ``JP``: H).
+for _country in ("GB", "US", "RU", "JP"):
+    with (base_path / f"steel_profiles_{_country.lower()}.json").open(encoding="utf-8") as f:
+        db["SteelProfiles"][_country] = json.loads(f.read())
 
 
 # The country data of the actions lives in the national annex files
@@ -143,6 +163,21 @@ SteelIProfiles = db["SteelProfiles"]["EuroI"]
 SteelSHSProfiles = db["SteelProfiles"]["EuroSHS"]
 SteelRHSProfiles = db["SteelProfiles"]["EuroRHS"]
 SteelCHSProfiles = db["SteelProfiles"]["EuroCHS"]
+SteelIPNProfiles = db["SteelProfiles"]["EuroIPN"]
+SteelHLProfiles = db["SteelProfiles"]["EuroHL"]
+SteelHDProfiles = db["SteelProfiles"]["EuroHD"]
+SteelHPProfiles = db["SteelProfiles"]["EuroHP"]
+SteelUPEProfiles = db["SteelProfiles"]["EuroUPE"]
+SteelUPNProfiles = db["SteelProfiles"]["EuroUPN"]
+SteelUProfiles = db["SteelProfiles"]["EuroU"]
+SteelEqualAngleProfiles = db["SteelProfiles"]["EuroL"]
+SteelUnequalAngleProfiles = db["SteelProfiles"]["EuroLU"]
+SteelTProfiles = db["SteelProfiles"]["EuroT"]
+SteelIOtherProfiles = db["SteelProfiles"]["EuroIOther"]
+SteelProfilesGB = db["SteelProfiles"]["GB"]
+SteelProfilesUS = db["SteelProfiles"]["US"]
+SteelProfilesRU = db["SteelProfiles"]["RU"]
+SteelProfilesJP = db["SteelProfiles"]["JP"]
 
 Loads = db["Loads"]
 WindLoads = Loads["Wind"]
