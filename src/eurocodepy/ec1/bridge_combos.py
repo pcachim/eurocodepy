@@ -23,7 +23,8 @@ from importlib import resources
 VARIABLE = ("traffic", "wind", "temperature")        # the variable actions of the road profile
 PERMANENT = ("permanent", "settlement")              # settlement: permanent, but with no favourable value (absent where it helps)
 SETS = ("STR", "EQU", "GEO")
-LIMIT_STATES = ("ULS", "SLS-K", "SLS-FR", "SLS-QP")
+ACCIDENT = ("accidental", "seismic")                 # the action of an accidental (ULS-A) or seismic (ULS-E) design situation: one at a time
+LIMIT_STATES = ("ULS", "SLS-K", "SLS-FR", "SLS-QP", "ULS-A", "ULS-E")
 
 
 @dataclass(eq=False)
@@ -64,23 +65,34 @@ class Options:
     snow_with_traffic: bool = False
     thermal_psi0: float | None = None     # None: 0.6 (it may be 0 for EQU, STR and GEO, A2.1 note 4)
     nonlinear: bool = False               # settlements: 1.35 in place of 1.20
+    profile: str = "road"                 # "road" (Table NA-A2.1), "footbridge" (Table A2.2: gr1, qfwk, gr2) or "rail" (Table NA-A2.3: gr11 to gr31)
 
 
-def _data() -> dict:
-    return json.loads(resources.files("eurocodepy").joinpath("data/bridge_factors.json").read_text(encoding="utf-8"))["road"]
+def _data(profile: str = "road") -> dict:
+    data = json.loads(resources.files("eurocodepy").joinpath("data/bridge_factors.json").read_text(encoding="utf-8"))
+    if profile not in ("road", "footbridge", "rail"):
+        raise ValueError(f"the profile is road, footbridge or rail, not {profile!r}")
+    out = dict(data["road"])
+    if profile in ("footbridge", "rail"):
+        out["psi"] = data[profile]["psi"]
+    if profile == "rail":
+        out["rail"] = data["rail"]
+    return out
 
 
 def alternative_psi(action: Action, alt: Alternative, options: Options | None = None) -> tuple:
     """(psi0, psi1, psi2) of an alternative: its own, or the annex's."""
     if alt.psi is not None:
         return tuple(float(p) for p in alt.psi)
-    table = _data()["psi"]
+    profile = options.profile if options is not None else "road"
+    table = _data(profile)["psi"]
     if action.kind == "traffic":
         row = table["traffic"].get(alt.tag)
         if row is None:
-            raise ValueError(f"traffic action '{action.name}', alternative '{alt.name}': the group '{alt.tag}' is not gr1a, gr1b, gr2, gr3, gr4 or gr5")
+            names = {"footbridge": "gr1, qfwk or gr2", "rail": "gr11 to gr17, gr21 to gr27 or gr31"}.get(profile, "gr1a, gr1b, gr2, gr3, gr4 or gr5")
+            raise ValueError(f"traffic action '{action.name}', alternative '{alt.name}': the group '{alt.tag}' is not {names}")
     elif action.kind == "wind":
-        row = table["wind_traffic" if alt.tag == "wind_traffic" else "wind"]
+        row = table["wind_traffic" if alt.tag == "wind_traffic" and "wind_traffic" in table else "wind"]
     elif action.kind == "temperature":
         row = table["temperature"]
         if options is not None and options.thermal_psi0 is not None:
@@ -90,9 +102,13 @@ def alternative_psi(action: Action, alt: Alternative, options: Options | None = 
     return (row["psi0"], row["psi1"], row["psi2"])
 
 
-def gamma(kind: str, options: Options) -> tuple:
-    """(unfavourable, favourable) of a variable action or a settlement; a variable action has 0 where favourable."""
-    g = _data()["gamma"][options.set]
+def gamma(kind: str, options: Options, tag: str = "") -> tuple:
+    """(unfavourable, favourable) of a variable action or a settlement; a variable action has 0 where favourable. ``tag``: the group of a rail traffic
+    action (gr16 and gr17 have 1.20 in STR)."""
+    data = _data(options.profile)
+    g = data["gamma"][options.set]
+    if kind == "traffic" and options.profile == "rail":
+        return data["rail"]["gamma"][options.set]["sw2" if tag in ("gr16", "gr17") else "traffic"], 0.0
     if kind == "traffic":
         return g["traffic"], 0.0
     if kind == "settlement":
@@ -103,7 +119,13 @@ def gamma(kind: str, options: Options) -> tuple:
 def rules(action: Action, alt: Alternative, wind_reduced: bool, options: Options) -> tuple[set, set]:
     """(requires, excludes): the kinds of action that must, or must not, act with this alternative (A2.2.2(2) to (6))."""
     requires, excludes = set(), set()
-    if action.kind == "traffic":
+    if action.kind == "traffic" and options.profile == "rail":
+        if alt.tag in _data("rail")["rail"]["no_wind"]:
+            excludes.add("wind")                              # A2.2.4(3)
+    elif action.kind == "traffic" and options.profile == "footbridge":
+        if alt.tag == "qfwk":
+            excludes |= {"wind", "temperature"}             # A2.2.3(1): Qfwk is combined with traffic only
+    elif action.kind == "traffic":
         if alt.tag == "gr1b":
             excludes |= {"wind", "temperature"}
         if alt.tag in ("gr2", "gr3", "gr4"):
@@ -113,10 +135,10 @@ def rules(action: Action, alt: Alternative, wind_reduced: bool, options: Options
             requires.add("traffic")
         elif wind_reduced:
             excludes.add("traffic")
-        if not options.wind_with_temperature:
+        if not options.wind_with_temperature and options.profile != "rail":
             excludes.add("temperature")
     elif action.kind == "temperature":
-        if not options.wind_with_temperature:
+        if not options.wind_with_temperature and options.profile != "rail":
             excludes.add("wind")
     return requires, excludes
 
@@ -125,10 +147,11 @@ class _Builder:
     def __init__(self, actions: list, options: Options):
         self.options = options
         self.permanent = [a for a in actions if a.kind in PERMANENT]
-        self.variable = [a for a in actions if a.kind not in PERMANENT]
+        self.variable = [a for a in actions if a.kind in VARIABLE]
+        self.accident = [a for a in actions if a.kind in ACCIDENT]
         for a in actions:
-            if a.kind not in PERMANENT + VARIABLE:
-                raise ValueError(f"action '{a.name}': the kind '{a.kind}' is not permanent, settlement, traffic, wind or temperature")
+            if a.kind not in PERMANENT + VARIABLE + ACCIDENT:
+                raise ValueError(f"action '{a.name}': the kind '{a.kind}' is not permanent, settlement, traffic, wind, temperature, accidental or seismic")
             if not a.alternatives:
                 raise ValueError(f"action '{a.name}' has no alternative")
             for alt in a.alternatives:
@@ -227,6 +250,29 @@ class _Builder:
                     left[n], changed = keep, True
         return None if any(not alts for alts in left.values()) else {n: alts for n, alts in left.items()}
 
+    def accident_combos(self, state: str, base: dict, names: list) -> None:
+        """EN 1990 A2.2.5 and Table NA-A2.5: the accidental action Ad with the main variable action at psi1 and the others at psi2 (no wind: A2.2.5(1)), or the seismic action
+        with all the variable actions at psi2; every permanent action at its characteristic value, gamma 1. An alternative with the tag ``alone`` acts with no variable action
+        (the vehicle on a footbridge, EN 1991-2 5.6.3(3))."""
+        kind = "accidental" if state == "ULS-A" else "seismic"
+        for acc in (a for a in self.accident if a.kind == kind):
+            for alone in (False, True):
+                alts = [x for x in acc.alternatives if (x.tag == "alone") == alone]
+                if not alts:
+                    continue
+                aterm, af = self.envelope(acc, alts, [1.0] * len(alts), "A" + ("0" if alone else ""))
+                top = dict(base)
+                top[aterm] = top.get(aterm, 0.0) + af
+                for n in range(0 if alone else 0, 1 if alone else len(self.variable) + 1):
+                    for present in itertools.combinations(self.variable, n):
+                        if kind == "accidental" and any(a.kind == "wind" for a in present):
+                            continue
+                        ok = self.allowed(list(present))
+                        if ok is None:
+                            continue
+                        for lead in (list(present) if (n and state == "ULS-A") else [None]):
+                            self.finish(state, top, names + [acc.name], present, ok, lead)
+
     def combos(self, state: str) -> None:
         uls = state == "ULS"
         optional = [a for a in self.permanent if a.kind == "settlement"]
@@ -238,6 +284,9 @@ class _Builder:
                 term, f = self.envelope(action, action.alternatives, [g] * len(action.alternatives), "d" if uls else "k")
                 base[term] = base.get(term, 0.0) + f
             names = [a.name for a in take]
+            if state in ("ULS-A", "ULS-E"):
+                self.accident_combos(state, base, names)
+                continue
             for n in range(len(self.variable) + 1):
                 for present in itertools.combinations(self.variable, n):
                     ok = self.allowed(list(present))
@@ -253,17 +302,21 @@ class _Builder:
         for action in present:
             alts = ok[action.name]
             psis = [alternative_psi(action, a, self.options) for a in alts]
-            g = gamma(action.kind, self.options)[0] if state == "ULS" else 1.0
+            gs = [gamma(action.kind, self.options, a.tag)[0] if state == "ULS" else 1.0 for a in alts]
+            g = max(gs)
             if action is lead:
                 col = None
             else:
-                col = {"ULS": 0, "SLS-K": 0, "SLS-FR": 2, "SLS-QP": 2}[state]
+                col = {"ULS": 0, "SLS-K": 0, "SLS-FR": 2, "SLS-QP": 2, "ULS-A": 2, "ULS-E": 2}[state]
             if action is lead:
                 scales = [1.0 if state in ("ULS", "SLS-K") else psi[1] for psi in psis]
                 tag = "lead" if state in ("ULS", "SLS-K") else "psi1"
             else:
                 scales = [psi[col] for psi in psis]
                 tag = f"psi{col}"
+            if not any(scales):
+                continue                                                  # a psi of 0: the action is not in this combination
+            scales = [s * gi / g for s, gi in zip(scales, gs)]          # alternatives with a smaller gamma (gr16, gr17): in the ratio
             term, f = self.envelope(action, alts, scales, tag)
             if not term:
                 continue

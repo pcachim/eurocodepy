@@ -37,3 +37,18 @@ def test_the_gradient_and_the_surfacing():
     assert (bc.gradient(1)["heat"], bc.gradient(1)["cool"]) == (18.0, 12.0) and (bc.gradient(2)["heat"], bc.gradient(2)["cool"]) == (15.0, 15.0)
     assert bc.gradient(1, "waterproof")["heat"] == pytest.approx(18.0 * 1.6)
     assert bc.omegas() == (0.8, 0.8)
+
+
+def test_the_dynamic_factor_of_a_railway_bridge():
+    """EN 1991-2 eqs. 6.4, 6.5 and 6.8 by hand."""
+    from math import sqrt
+
+    from eurocodepy.ec1 import rail_bridge as rb
+    assert rb.dynamic_factor(10.0) == pytest.approx(2.16 / (sqrt(10) - 0.2) + 0.73)
+    assert rb.dynamic_factor(10.0, "careful") == pytest.approx(1.44 / (sqrt(10) - 0.2) + 0.82)
+    assert rb.dynamic_factor(0.5) == 2.0 and rb.dynamic_factor(0.5, "careful") == 1.67 and rb.dynamic_factor(200.0) == 1.0 and rb.dynamic_factor(30.0) == pytest.approx(2.16 / (sqrt(30) - 0.2) + 0.73)
+    assert rb.dynamic_factor(10.0, cover=3.0) == pytest.approx(2.16 / (sqrt(10) - 0.2) + 0.73 - 0.2)
+    assert rb.dynamic_factor(1000.0, cover=10.0) == 1.0
+    assert 1.0 in rb.alpha_values() and len(rb.alpha_values()) == 8
+    with pytest.raises(ValueError):
+        rb.dynamic_factor(10.0, "poor")
