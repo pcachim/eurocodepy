@@ -5,6 +5,8 @@ GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
 ### Added
+- **`ec8.bridge`** (new): the behaviour factor of a bridge, EN 1998-2 4.1.6: `behaviour_factor` (Table 4.1, λ(αs), expression (4.2), the reduction for inaccessible hinges), `shear_span_factor`, `vertical_behaviour_factor` (1.0).
+- **`ec1.bridge_accident`** (new): the accidental actions of a bridge, EN 1991-1-7 (`pier_impact`, `deck_impact` with the reduction for the clearance, `ship_impact`), and the actions during execution, EN 1991-1-6 (`execution_loads`, `return_period`, `snow_during_execution`, `launching_friction`), with the recommended and indicative values (`data/bridge_factors.json`, `accident` and `construction`); `bridge_combos` takes the kind `construction` (γ 1.5, ψ0 = ψ2 = 1.0, no ψ1).
 - **`bridge_combos`: accidental and seismic situations** (states `ULS-A` and `ULS-E`, kinds `accidental` and `seismic`): EN 1990 Table NA-A2.5, gamma 1, the main variable action at psi1 (accidental) and the others at psi2, no wind with an accidental action; an alternative tagged `alone` acts with no variable action.
 - **`ec1.rail_bridge`** (the dynamic factor of EN 1991-2 6.4.5, the values of alpha) and **`bridge_combos` for railway bridges** (`Options(profile="rail")`): psi of Table NA-A2.3 for gr11 to gr31, wind 0.75/0.5/0, gamma 1.45 (1.20 for gr16 and gr17 in set B, 1.25 in set C), no wind with gr13, gr23, gr16, gr17, gr26, gr27, wind and temperature allowed together.
 - **`bridge_combos`: footbridges** (`Options(profile="footbridge")`): the factors of EN 1990 Table A2.2 for gr1, Qfwk, gr2, the wind and the temperature, and Qfwk not combined with the wind or the temperature (A2.2.3(1)).

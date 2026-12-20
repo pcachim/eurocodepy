@@ -20,7 +20,7 @@ import json
 from dataclasses import dataclass
 from importlib import resources
 
-VARIABLE = ("traffic", "wind", "temperature")        # the variable actions of the road profile
+VARIABLE = ("traffic", "wind", "temperature", "construction")        # the variable actions of the road profile
 PERMANENT = ("permanent", "settlement")              # settlement: permanent, but with no favourable value (absent where it helps)
 SETS = ("STR", "EQU", "GEO")
 ACCIDENT = ("accidental", "seismic")                 # the action of an accidental (ULS-A) or seismic (ULS-E) design situation: one at a time
@@ -97,9 +97,15 @@ def alternative_psi(action: Action, alt: Alternative, options: Options | None = 
         row = table["temperature"]
         if options is not None and options.thermal_psi0 is not None:
             return (float(options.thermal_psi0), row["psi1"], row["psi2"])
+    elif action.kind == "construction":
+        row = _construction()["psi"]                      # EN 1990 Table A2.1: 1.0, -, 1.0 (no psi1: 0, the action is not in a frequent or an accidental combination)
     else:
         raise ValueError(f"action '{action.name}' ({action.kind}) has no psi: give it in its alternatives")
     return (row["psi0"], row["psi1"], row["psi2"])
+
+
+def _construction() -> dict:
+    return json.loads(resources.files("eurocodepy").joinpath("data/bridge_factors.json").read_text(encoding="utf-8"))["construction"]
 
 
 def gamma(kind: str, options: Options, tag: str = "") -> tuple:
@@ -151,7 +157,7 @@ class _Builder:
         self.accident = [a for a in actions if a.kind in ACCIDENT]
         for a in actions:
             if a.kind not in PERMANENT + VARIABLE + ACCIDENT:
-                raise ValueError(f"action '{a.name}': the kind '{a.kind}' is not permanent, settlement, traffic, wind, temperature, accidental or seismic")
+                raise ValueError(f"action '{a.name}': the kind '{a.kind}' is not permanent, settlement, traffic, wind, temperature, construction, accidental or seismic")
             if not a.alternatives:
                 raise ValueError(f"action '{a.name}' has no alternative")
             for alt in a.alternatives:
