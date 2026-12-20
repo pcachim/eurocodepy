@@ -4,6 +4,9 @@ Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licen
 GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
+### Added
+- **`ec1.bridge_climate`**: the wind and the temperature on the deck of a road bridge: the height of the reference area of the wind (EN 1991-1-4 8.3.1, Table 8.1, with or without traffic), the forces per metre in x, y and z (8.3.2 to 8.3.4), the uniform temperature of the types of deck and the linear difference (EN 1991-1-5 6.1.3 and 6.1.4.1, approach 1, ksur of Table 6.2) with the Portuguese annex. In `bridge_combos` the wind that goes with traffic has psi0 0.6 (the Portuguese annex does not limit it to F*W).
+- **`ec1.bridge_combos`**: the combinations of the actions of a road bridge, EN 1990 annex A2 (persistent situations; ULS sets A, B and C, SLS characteristic, frequent and quasi-permanent), from actions with exclusive alternatives (traffic groups gr1a to gr5, a maximum and a minimum of the permanent actions, the directions of wind and temperature). Each action with several alternatives is one envelope, and each combination a sum of envelopes, instead of the product of the alternatives; the rules of A2.2.2 (gr1b alone with traffic, no wind with gr2, gr3 and gr4, the reduced wind with traffic, no wind with temperature) decide what is not combined. Values in `data/bridge_factors.json` (Tables A2.1 and A2.4 and the Portuguese National Annex: 6.10 only, no infrequent combination). Not made: rail, footbridges, accidental, seismic and execution situations.
 
 ## 2027.1.6 — 2026-12-19
 ### Added
