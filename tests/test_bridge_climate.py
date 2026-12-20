@@ -52,3 +52,18 @@ def test_the_dynamic_factor_of_a_railway_bridge():
     assert 1.0 in rb.alpha_values() and len(rb.alpha_values()) == 8
     with pytest.raises(ValueError):
         rb.dynamic_factor(10.0, "poor")
+
+
+def test_the_factor_of_the_track_irregularities():
+    from math import exp
+
+    from eurocodepy.ec1 import rail_bridge as rb
+    # 20 m, 8.3 Hz: 56 e^-4 + 50 (20 x 8.3 / 80 - 1) e^-1, in %
+    assert rb.phi_irregularities(20.0, 8.3) == pytest.approx((56 * exp(-4) + 50 * (20 * 8.3 / 80 - 1) * exp(-1)) / 100)
+    assert rb.phi_irregularities(20.0, 8.3, 11.0) == pytest.approx(rb.phi_irregularities(20.0, 8.3) / 2)
+    assert rb.phi_irregularities(20.0, 8.3, 30.0) == rb.phi_irregularities(20.0, 8.3)
+    assert rb.phi_irregularities(20.0, 2.0) == pytest.approx(max(0.0, (56 * exp(-4) + 50 * (0.5 - 1) * exp(-1)) / 100))
+    assert rb.phi_irregularities(200.0, 1.0) == pytest.approx(0.0, abs=1e-12)
+    for bad in ((0.0, 5.0), (10.0, 0.0)):
+        with pytest.raises(ValueError):
+            rb.phi_irregularities(*bad)
