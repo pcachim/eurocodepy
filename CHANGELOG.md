@@ -5,6 +5,9 @@ GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
 ### Added
+- **The Portuguese annex of EN 1995-1-1:2004** (NP EN 1995-1-1:2022): `load_duration` (the imposed loads of the roofs of category H are of short duration) and `vibration` (`a` = 1.3 mm/kN).
+- **The Portuguese annex of EN 1993-1-1:2005** (`get_edition_patch("PT", "ec3", "2005")["ltb"]`): lateral-torsional buckling with λLT,0 = 0.2, β = 1 and the curves of its Table NA-6.5.
+- **The Portuguese annex of EN 1992-1-1:2004** (`get_edition_params("ec2", "detailing", "2004", "PT")`): the spacing of the links of columns (15 φ, 300 mm) and the least diameters of columns and foundations (10 mm). It keeps the recommended value of every other parameter.
 - **`ec1.bridge_climate`: the recommended values** (`annex="EU"`) of the temperature of the decks, beside the Portuguese ones: EN 1991-1-5 Figure 6.1, Table 6.1 (with the concrete box girder, `deck_type=4`), 6.1.5(1) and A.1(3). An annex without values of its own takes those of its base, else the recommended ones; `climate_annex` says which.
 - **`ec8.bridge`** (new): the behaviour factor of a bridge, EN 1998-2 4.1.6: `behaviour_factor` (Table 4.1, λ(αs), expression (4.2), the reduction for inaccessible hinges), `shear_span_factor`, `vertical_behaviour_factor` (1.0).
 - **`ec1.bridge_accident`** (new): the accidental actions of a bridge, EN 1991-1-7 (`pier_impact`, `deck_impact` with the reduction for the clearance, `ship_impact`), and the actions during execution, EN 1991-1-6 (`execution_loads`, `return_period`, `snow_during_execution`, `launching_friction`), with the recommended and indicative values (`data/bridge_factors.json`, `accident` and `construction`); `bridge_combos` takes the kind `construction` (γ 1.5, ψ0 = ψ2 = 1.0, no ψ1).

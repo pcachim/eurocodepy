@@ -154,3 +154,23 @@ def test_pt_wind_and_seismic_still_work_through_the_annex():
     assert wind_get_params("PT", "ZonaA", "II")[0] == ec.get_annex("PT")["loads"]["wind"][
         "base_velocity"]["ZonaA"]["vb0"]
     assert seismic_get_params("PT", "PT1", "A", "ii")["ImportanceCoef"] == 1.0
+
+
+def test_the_portuguese_annex_of_ec2_changes_the_detailing_only():
+    """NP EN 1992-1-1:2010 NA.2.3 h), i), k); the recommended values are not data of the 2004 edition."""
+    d = dbase.get_edition_params("ec2", "detailing", "2004", "PT")
+    assert d["columns"] == {"phi_min": 10.0, "s_phi": 15.0, "s_limit": 0.3} and d["foundations"] == {"phi_min": 10.0}
+    assert set(ec.get_annex("PT")["editions"]["ec2"]["2004"]) == {"source", "detailing"}
+    assert dbase.get_edition_params("ec2", "detailing", "2004", "UK") == {}
+
+
+def test_the_portuguese_annex_of_ec3_changes_the_lateral_torsional_buckling():
+    """NP EN 1993-1-1:2010, NA-6.3.2.3(1) and Table NA-6.5."""
+    ltb = ec.annex.get_edition_patch("PT", "ec3", "2005")["ltb"]
+    assert (ltb["lambda_lt0"], ltb["beta"], ltb["rolled"], ltb["welded"]) == (0.2, 1.0, ["a", "b"], ["c", "d"])
+
+
+def test_the_portuguese_annex_of_ec5_changes_the_roofs_and_the_vibration():
+    """NP EN 1995-1-1:2022, Table NA-2.2 and NA-7.3.3(2)."""
+    ec5 = ec.annex.get_edition_patch("PT", "ec5", "2004")
+    assert ec5["load_duration"]["H"] == "ShortDuration" and ec5["vibration"]["a"] == 1.3
