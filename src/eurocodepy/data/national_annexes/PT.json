@@ -601,6 +601,16 @@
                     "rolled": ["a", "b"],
                     "welded": ["c", "d"]
                 }
+            },
+            "fire": {
+                "source": "NP EN 1993-1-2:2010, Anexo Nacional NA.2.2; the limit temperatures of NA-4.2.4(2) are for when the critical temperature is not calculated",
+                "recommended": true
+            }
+        },
+        "ec4": {
+            "2004": {
+                "source": "NP EN 1994-1-1:2011, Anexo Nacional NA.2.2; NA-6.6.4.1(3): the sheeting is not taken as attached to the beam unless it is proved",
+                "recommended": true
             }
         },
         "ec5": {
@@ -614,6 +624,10 @@
                     "_clause": "NA-7.3.3(2): a = 1.3 +- 0.3 mm/kN, and the b that goes with it",
                     "a": 1.3
                 }
+            },
+            "fire": {
+                "source": "NP EN 1995-1-2:2022, Anexo Nacional NA.2.2",
+                "recommended": true
             }
         },
         "ec7": {

@@ -174,3 +174,10 @@ def test_the_portuguese_annex_of_ec5_changes_the_roofs_and_the_vibration():
     """NP EN 1995-1-1:2022, Table NA-2.2 and NA-7.3.3(2)."""
     ec5 = ec.annex.get_edition_patch("PT", "ec5", "2004")
     assert ec5["load_duration"]["H"] == "ShortDuration" and ec5["vibration"]["a"] == 1.3
+
+
+def test_the_portuguese_annex_says_where_it_keeps_the_recommended_values():
+    """NP EN 1994-1-1:2011, NP EN 1993-1-2:2010 and NP EN 1995-1-2:2022, NA.2.2."""
+    for eurocode, edition in (("ec4", "2004"), ("ec3", "fire"), ("ec5", "fire")):
+        patch = ec.annex.get_edition_patch("PT", eurocode, edition)
+        assert patch["recommended"] is True and patch["source"].startswith("NP EN ")

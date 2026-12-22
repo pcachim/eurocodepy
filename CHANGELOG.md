@@ -5,6 +5,7 @@ GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
 ### Added
+- **An annex that keeps the recommended values says so** (`"recommended": true` in its edition): Portugal for EN 1994-1-1:2004, EN 1993-1-2 and EN 1995-1-2 (edition `fire`).
 - **The Portuguese annex of EN 1995-1-1:2004** (NP EN 1995-1-1:2022): `load_duration` (the imposed loads of the roofs of category H are of short duration) and `vibration` (`a` = 1.3 mm/kN).
 - **The Portuguese annex of EN 1993-1-1:2005** (`get_edition_patch("PT", "ec3", "2005")["ltb"]`): lateral-torsional buckling with λLT,0 = 0.2, β = 1 and the curves of its Table NA-6.5.
 - **The Portuguese annex of EN 1992-1-1:2004** (`get_edition_params("ec2", "detailing", "2004", "PT")`): the spacing of the links of columns (15 φ, 300 mm) and the least diameters of columns and foundations (10 mm). It keeps the recommended value of every other parameter.
