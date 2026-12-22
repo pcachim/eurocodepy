@@ -67,3 +67,24 @@ def test_the_factor_of_the_track_irregularities():
     for bad in ((0.0, 5.0), (10.0, 0.0)):
         with pytest.raises(ValueError):
             rb.phi_irregularities(*bad)
+
+
+def test_the_recommended_temperatures_of_the_decks():
+    """EN 1991-1-5: Figure 6.1, Table 6.1, 6.1.5(1) and T0 = 10 of A.1(3)."""
+    te = lambda kind: tuple(bc.uniform_range(kind, 40.0, -10.0, annex="EU")[k] for k in ("Te_max", "Te_min"))    # noqa: E731
+    assert (te(1), te(2), te(3), te(4)) == ((56.0, -12.5), (44.0, -5.5), (41.5, -2.5), (41.5, -2.5))
+    assert bc.uniform_range(3, 40.0, -10.0, annex="EU")["dTN_exp"] == 31.5
+    assert [(g["heat"], g["cool"]) for g in (bc.gradient(k, annex="EU") for k in (1, 2, 3, 4))] == [(18.0, 13.0), (15.0, 18.0), (15.0, 8.0), (10.0, 5.0)]
+    assert bc.gradient(4, "100", "EU")["heat"] == pytest.approx(7.0) and bc.omegas("EU") == (0.35, 0.75)
+    assert bc.gradient(4) == bc.gradient(3)                                  # the Portuguese annex has one concrete deck
+
+
+def test_an_annex_without_decks_takes_those_of_its_base():
+    from eurocodepy import dbase
+    dbase.register_annex({"country": "X-B1", "name": "x", "base": "PT", "loads": {}})
+    try:
+        assert [bc.climate_annex(a) for a in ("PT", "eu", "FR", "X-B1")] == ["PT", "EU", "EU", "PT"] and bc.omegas("X-B1") == (0.8, 0.8)
+    finally:
+        dbase.unregister_annex("X-B1")
+    with pytest.raises(ValueError):
+        bc.omegas("X-B1")

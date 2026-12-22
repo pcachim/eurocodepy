@@ -5,6 +5,7 @@ GNU Lesser General Public License v3.0 or later.
 
 ## Unreleased
 ### Added
+- **`ec1.bridge_climate`: the recommended values** (`annex="EU"`) of the temperature of the decks, beside the Portuguese ones: EN 1991-1-5 Figure 6.1, Table 6.1 (with the concrete box girder, `deck_type=4`), 6.1.5(1) and A.1(3). An annex without values of its own takes those of its base, else the recommended ones; `climate_annex` says which.
 - **`ec8.bridge`** (new): the behaviour factor of a bridge, EN 1998-2 4.1.6: `behaviour_factor` (Table 4.1, λ(αs), expression (4.2), the reduction for inaccessible hinges), `shear_span_factor`, `vertical_behaviour_factor` (1.0).
 - **`ec1.bridge_accident`** (new): the accidental actions of a bridge, EN 1991-1-7 (`pier_impact`, `deck_impact` with the reduction for the clearance, `ship_impact`), and the actions during execution, EN 1991-1-6 (`execution_loads`, `return_period`, `snow_during_execution`, `launching_friction`), with the recommended and indicative values (`data/bridge_factors.json`, `accident` and `construction`); `bridge_combos` takes the kind `construction` (γ 1.5, ψ0 = ψ2 = 1.0, no ψ1).
 - **`bridge_combos`: accidental and seismic situations** (states `ULS-A` and `ULS-E`, kinds `accidental` and `seismic`): EN 1990 Table NA-A2.5, gamma 1, the main variable action at psi1 (accidental) and the others at psi2, no wind with an accidental action; an alternative tagged `alone` acts with no variable action.

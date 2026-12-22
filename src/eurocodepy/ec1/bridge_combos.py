@@ -10,7 +10,9 @@ The result does not expand the product of the alternatives. Each action with sev
 ``"Envelope"``), and each combination is a sum of permanent envelopes, the leading action and the others at their psi: the envelope in a sum of the engine
 (the minimum of the sum is the sum of the minima, and so for the maximum). The terms are the ids of the cases given, or those of earlier nodes.
 
-Values: ``data/bridge_factors.json`` (Tables A2.1 and A2.4 and the Portuguese National Annex). Not made: rail bridges and footbridges, accidental,
+Values: ``data/bridge_factors.json``. The recommended ones of Tables A2.1 to A2.4 and those of the Portuguese National Annex (NA-A2.1, NA-A2.3, NA-A2.4) are the same, so there is
+no annex to choose; what the annexes change is not made: expressions 6.10a and 6.10b (not used in Portugal) and the limit F*W of the wind with traffic (EN 1991-1-4 8.1(4): Portugal
+has none; without it the wind is the larger). Not made: rail bridges and footbridges, accidental,
 seismic and execution situations, and the infrequent combination (not allowed in Portugal).
 """
 from __future__ import annotations
