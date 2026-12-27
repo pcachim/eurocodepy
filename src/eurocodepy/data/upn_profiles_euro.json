@@ -25,10 +25,10 @@
         "ym":2.47,
         "Npl_Rd":167.32,
         "Vpl_Rd_z":37.583,
-        "Mel_Rd_y":0.2491,
-        "Mpl_Rd_y":0.30785,
-        "Mel_Rd_z":0.08812,
-        "Mpl_Rd_z":0.15933
+        "Mel_Rd_y":2.491,
+        "Mpl_Rd_y":3.0785,
+        "Mel_Rd_z":0.8812,
+        "Mpl_Rd_z":1.5933
     },
     {
         "Section":"UPN65",
@@ -56,10 +56,10 @@
         "ym":2.6,
         "Npl_Rd":212.205,
         "Vpl_Rd_z":49.929,
-        "Mel_Rd_y":0.41595,
-        "Mpl_Rd_y":0.50995,
-        "Mel_Rd_z":0.11915,
-        "Mpl_Rd_z":0.22043
+        "Mel_Rd_y":4.1595,
+        "Mpl_Rd_y":5.0995,
+        "Mel_Rd_z":1.1915,
+        "Mpl_Rd_z":2.2043
     },
     {
         "Section":"UPN80",
@@ -87,10 +87,10 @@
         "ym":2.67,
         "Npl_Rd":258.5,
         "Vpl_Rd_z":66.482,
-        "Mel_Rd_y":0.62275,
-        "Mpl_Rd_y":0.75905,
-        "Mel_Rd_z":0.14946,
-        "Mpl_Rd_z":0.27965
+        "Mel_Rd_y":6.2275,
+        "Mpl_Rd_y":7.5905,
+        "Mel_Rd_z":1.4946,
+        "Mpl_Rd_z":2.7965
     },
     {
         "Section":"UPN100",
@@ -118,10 +118,10 @@
         "ym":2.93,
         "Npl_Rd":317.25,
         "Vpl_Rd_z":87.648,
-        "Mel_Rd_y":0.9682,
-        "Mpl_Rd_y":1.1515,
-        "Mel_Rd_z":0.19951,
-        "Mpl_Rd_z":0.3807
+        "Mel_Rd_y":9.682,
+        "Mpl_Rd_y":11.515,
+        "Mel_Rd_z":1.9951,
+        "Mpl_Rd_z":3.807
     },
     {
         "Section":"UPN120",
@@ -149,10 +149,10 @@
         "ym":3.03,
         "Npl_Rd":399.5,
         "Vpl_Rd_z":119.396,
-        "Mel_Rd_y":1.42645,
-        "Mpl_Rd_y":1.7061,
-        "Mel_Rd_z":0.26085,
-        "Mpl_Rd_z":0.4982
+        "Mel_Rd_y":14.2645,
+        "Mpl_Rd_y":17.061,
+        "Mel_Rd_z":2.6085,
+        "Mpl_Rd_z":4.982
     },
     {
         "Section":"UPN140",
@@ -180,10 +180,10 @@
         "ym":3.37,
         "Npl_Rd":479.4,
         "Vpl_Rd_z":141.104,
-        "Mel_Rd_y":2.0304,
-        "Mpl_Rd_y":2.4205,
-        "Mel_Rd_z":0.3478,
-        "Mpl_Rd_z":0.66505
+        "Mel_Rd_y":20.304,
+        "Mpl_Rd_y":24.205,
+        "Mel_Rd_z":3.478,
+        "Mpl_Rd_z":6.6505
     },
     {
         "Section":"UPN160",
@@ -211,10 +211,10 @@
         "ym":3.56,
         "Npl_Rd":564.0,
         "Vpl_Rd_z":170.953,
-        "Mel_Rd_y":2.726,
-        "Mpl_Rd_y":3.243,
-        "Mel_Rd_z":0.43005,
-        "Mpl_Rd_z":0.8272
+        "Mel_Rd_y":27.26,
+        "Mpl_Rd_y":32.43,
+        "Mel_Rd_z":4.3005,
+        "Mpl_Rd_z":8.272
     },
     {
         "Section":"UPN180",
@@ -242,10 +242,10 @@
         "ym":3.75,
         "Npl_Rd":658.0,
         "Vpl_Rd_z":204.873,
-        "Mel_Rd_y":3.525,
-        "Mpl_Rd_y":4.2065,
-        "Mel_Rd_z":0.5264,
-        "Mpl_Rd_z":1.00815
+        "Mel_Rd_y":35.25,
+        "Mpl_Rd_y":42.065,
+        "Mel_Rd_z":5.264,
+        "Mpl_Rd_z":10.0815
     },
     {
         "Section":"UPN200",
@@ -273,10 +273,10 @@
         "ym":3.94,
         "Npl_Rd":756.7,
         "Vpl_Rd_z":240.149,
-        "Mel_Rd_y":4.4885,
-        "Mpl_Rd_y":5.358,
-        "Mel_Rd_z":0.6345,
-        "Mpl_Rd_z":1.2173
+        "Mel_Rd_y":44.885,
+        "Mpl_Rd_y":53.58,
+        "Mel_Rd_z":6.345,
+        "Mpl_Rd_z":12.173
     },
     {
         "Section":"UPN220",
@@ -304,10 +304,10 @@
         "ym":4.2,
         "Npl_Rd":878.9,
         "Vpl_Rd_z":279.495,
-        "Mel_Rd_y":5.7575,
-        "Mpl_Rd_y":6.862,
-        "Mel_Rd_z":0.7896,
-        "Mpl_Rd_z":1.50635
+        "Mel_Rd_y":57.575,
+        "Mpl_Rd_y":68.62,
+        "Mel_Rd_z":7.896,
+        "Mpl_Rd_z":15.0635
     },
     {
         "Section":"UPN240",
@@ -335,10 +335,10 @@
         "ym":4.39,
         "Npl_Rd":994.05,
         "Vpl_Rd_z":321.555,
-        "Mel_Rd_y":7.05,
-        "Mpl_Rd_y":8.413,
-        "Mel_Rd_z":0.9306,
-        "Mpl_Rd_z":1.77895
+        "Mel_Rd_y":70.5,
+        "Mpl_Rd_y":84.13,
+        "Mel_Rd_z":9.306,
+        "Mpl_Rd_z":17.7895
     },
     {
         "Section":"UPN260",
@@ -366,10 +366,10 @@
         "ym":4.66,
         "Npl_Rd":1135.05,
         "Vpl_Rd_z":367.686,
-        "Mel_Rd_y":8.7185,
-        "Mpl_Rd_y":10.387,
-        "Mel_Rd_z":1.12095,
-        "Mpl_Rd_z":2.1526
+        "Mel_Rd_y":87.185,
+        "Mpl_Rd_y":103.87,
+        "Mel_Rd_z":11.2095,
+        "Mpl_Rd_z":21.526
     },
     {
         "Section":"UPN280",
@@ -397,10 +397,10 @@
         "ym":5.02,
         "Npl_Rd":1252.55,
         "Vpl_Rd_z":397.535,
-        "Mel_Rd_y":10.528,
-        "Mpl_Rd_y":12.502,
-        "Mel_Rd_z":1.3442,
-        "Mpl_Rd_z":2.5615
+        "Mel_Rd_y":105.28,
+        "Mpl_Rd_y":125.02,
+        "Mel_Rd_z":13.442,
+        "Mpl_Rd_z":25.615
     },
     {
         "Section":"UPN300",
@@ -428,10 +428,10 @@
         "ym":5.41,
         "Npl_Rd":1381.8,
         "Vpl_Rd_z":431.454,
-        "Mel_Rd_y":12.5725,
-        "Mpl_Rd_y":14.852,
-        "Mel_Rd_z":1.5933,
-        "Mpl_Rd_z":3.055
+        "Mel_Rd_y":125.725,
+        "Mpl_Rd_y":148.52,
+        "Mel_Rd_z":15.933,
+        "Mpl_Rd_z":30.55
     },
     {
         "Section":"UPN320",
@@ -459,10 +459,10 @@
         "ym":4.82,
         "Npl_Rd":1781.3,
         "Vpl_Rd_z":639.04,
-        "Mel_Rd_y":15.9565,
-        "Mpl_Rd_y":19.411,
-        "Mel_Rd_z":1.8941,
-        "Mpl_Rd_z":3.572
+        "Mel_Rd_y":159.565,
+        "Mpl_Rd_y":194.11,
+        "Mel_Rd_z":18.941,
+        "Mpl_Rd_z":35.72
     },
     {
         "Section":"UPN350",
@@ -490,10 +490,10 @@
         "ym":4.45,
         "Npl_Rd":1816.55,
         "Vpl_Rd_z":689.241,
-        "Mel_Rd_y":17.249,
-        "Mpl_Rd_y":21.573,
-        "Mel_Rd_z":1.7625,
-        "Mpl_Rd_z":3.3605
+        "Mel_Rd_y":172.49,
+        "Mpl_Rd_y":215.73,
+        "Mel_Rd_z":17.625,
+        "Mpl_Rd_z":33.605
     },
     {
         "Section":"UPN380",
@@ -521,10 +521,10 @@
         "ym":4.58,
         "Npl_Rd":1889.4,
         "Vpl_Rd_z":721.803,
-        "Mel_Rd_y":19.4815,
-        "Mpl_Rd_y":23.735,
-        "Mel_Rd_z":1.84945,
-        "Mpl_Rd_z":3.478
+        "Mel_Rd_y":194.815,
+        "Mpl_Rd_y":237.35,
+        "Mel_Rd_z":18.4945,
+        "Mpl_Rd_z":34.78
     },
     {
         "Section":"UPN400",
@@ -552,9 +552,9 @@
         "ym":5.11,
         "Npl_Rd":2150.25,
         "Vpl_Rd_z":795.069,
-        "Mel_Rd_y":23.97,
-        "Mpl_Rd_y":29.14,
-        "Mel_Rd_z":2.397,
-        "Mpl_Rd_z":4.465
+        "Mel_Rd_y":239.7,
+        "Mpl_Rd_y":291.4,
+        "Mel_Rd_z":23.97,
+        "Mpl_Rd_z":44.65
     }
 ]

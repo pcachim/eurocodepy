@@ -24,10 +24,10 @@
         "ym":3.71,
         "Npl_Rd":237.35,
         "Vpl_Rd_z":54.949,
-        "Mel_Rd_y":0.6298,
-        "Mpl_Rd_y":0.7332,
-        "Mel_Rd_z":0.188,
-        "Mpl_Rd_z":0.33605
+        "Mel_Rd_y":6.298,
+        "Mpl_Rd_y":7.332,
+        "Mel_Rd_z":1.88,
+        "Mpl_Rd_z":3.3605
     },
     {
         "Section":"UPE100",
@@ -54,10 +54,10 @@
         "ym":3.93,
         "Npl_Rd":293.75,
         "Vpl_Rd_z":72.452,
-        "Mel_Rd_y":0.9729,
-        "Mpl_Rd_y":1.128,
-        "Mel_Rd_z":0.2491,
-        "Mpl_Rd_z":0.45355
+        "Mel_Rd_y":9.729,
+        "Mpl_Rd_y":11.28,
+        "Mel_Rd_z":2.491,
+        "Mpl_Rd_z":4.5355
     },
     {
         "Section":"UPE120",
@@ -84,10 +84,10 @@
         "ym":4.12,
         "Npl_Rd":361.9,
         "Vpl_Rd_z":97.416,
-        "Mel_Rd_y":1.4241,
-        "Mpl_Rd_y":1.65205,
-        "Mel_Rd_z":0.3243,
-        "Mpl_Rd_z":0.59455
+        "Mel_Rd_y":14.241,
+        "Mpl_Rd_y":16.5205,
+        "Mel_Rd_z":3.243,
+        "Mpl_Rd_z":5.9455
     },
     {
         "Section":"UPE140",
@@ -114,10 +114,10 @@
         "ym":4.54,
         "Npl_Rd":432.4,
         "Vpl_Rd_z":111.934,
-        "Mel_Rd_y":2.0116,
-        "Mpl_Rd_y":2.3218,
-        "Mel_Rd_z":0.4277,
-        "Mpl_Rd_z":0.7802
+        "Mel_Rd_y":20.116,
+        "Mpl_Rd_y":23.218,
+        "Mel_Rd_z":4.277,
+        "Mpl_Rd_z":7.802
     },
     {
         "Section":"UPE160",
@@ -144,10 +144,10 @@
         "ym":4.76,
         "Npl_Rd":509.95,
         "Vpl_Rd_z":135.677,
-        "Mel_Rd_y":2.679,
-        "Mpl_Rd_y":3.102,
-        "Mel_Rd_z":0.5311,
-        "Mpl_Rd_z":0.97525
+        "Mel_Rd_y":26.79,
+        "Mpl_Rd_y":31.02,
+        "Mel_Rd_z":5.311,
+        "Mpl_Rd_z":9.7525
     },
     {
         "Section":"UPE180",
@@ -174,10 +174,10 @@
         "ym":5.19,
         "Npl_Rd":589.85,
         "Vpl_Rd_z":151.959,
-        "Mel_Rd_y":3.525,
-        "Mpl_Rd_y":4.0655,
-        "Mel_Rd_z":0.6721,
-        "Mpl_Rd_z":1.22905
+        "Mel_Rd_y":35.25,
+        "Mpl_Rd_y":40.655,
+        "Mel_Rd_z":6.721,
+        "Mpl_Rd_z":12.2905
     },
     {
         "Section":"UPE200",
@@ -204,10 +204,10 @@
         "ym":5.41,
         "Npl_Rd":681.5,
         "Vpl_Rd_z":183.164,
-        "Mel_Rd_y":4.4885,
-        "Mpl_Rd_y":5.17,
-        "Mel_Rd_z":0.81075,
-        "Mpl_Rd_z":1.48755
+        "Mel_Rd_y":44.885,
+        "Mpl_Rd_y":51.7,
+        "Mel_Rd_z":8.1075,
+        "Mpl_Rd_z":14.8755
     },
     {
         "Section":"UPE220",
@@ -234,10 +234,10 @@
         "ym":5.7,
         "Npl_Rd":796.65,
         "Vpl_Rd_z":214.37,
-        "Mel_Rd_y":5.734,
-        "Mpl_Rd_y":6.6035,
-        "Mel_Rd_z":0.99875,
-        "Mpl_Rd_z":1.8377
+        "Mel_Rd_y":57.34,
+        "Mpl_Rd_y":66.035,
+        "Mel_Rd_z":9.9875,
+        "Mpl_Rd_z":18.377
     },
     {
         "Section":"UPE240",
@@ -264,10 +264,10 @@
         "ym":5.91,
         "Npl_Rd":904.75,
         "Vpl_Rd_z":255.073,
-        "Mel_Rd_y":7.05,
-        "Mpl_Rd_y":8.1545,
-        "Mel_Rd_z":1.17735,
-        "Mpl_Rd_z":2.1667
+        "Mel_Rd_y":70.5,
+        "Mpl_Rd_y":81.545,
+        "Mel_Rd_z":11.7735,
+        "Mpl_Rd_z":21.667
     },
     {
         "Section":"UPE270",
@@ -294,10 +294,10 @@
         "ym":6.14,
         "Npl_Rd":1052.8,
         "Vpl_Rd_z":301.204,
-        "Mel_Rd_y":9.1415,
-        "Mpl_Rd_y":10.5985,
-        "Mel_Rd_z":1.42645,
-        "Mpl_Rd_z":2.632
+        "Mel_Rd_y":91.415,
+        "Mpl_Rd_y":105.985,
+        "Mel_Rd_z":14.2645,
+        "Mpl_Rd_z":26.32
     },
     {
         "Section":"UPE300",
@@ -324,10 +324,10 @@
         "ym":6.03,
         "Npl_Rd":1330.1,
         "Vpl_Rd_z":411.102,
-        "Mel_Rd_y":12.267,
-        "Mpl_Rd_y":14.4055,
-        "Mel_Rd_z":1.7766,
-        "Mpl_Rd_z":3.2195
+        "Mel_Rd_y":122.67,
+        "Mpl_Rd_y":144.055,
+        "Mel_Rd_z":17.766,
+        "Mpl_Rd_z":32.195
     },
     {
         "Section":"UPE330",
@@ -354,10 +354,10 @@
         "ym":6.0,
         "Npl_Rd":1593.3,
         "Vpl_Rd_z":526.428,
-        "Mel_Rd_y":15.6745,
-        "Mpl_Rd_y":18.612,
-        "Mel_Rd_z":2.10795,
-        "Mpl_Rd_z":3.666
+        "Mel_Rd_y":156.745,
+        "Mpl_Rd_y":186.12,
+        "Mel_Rd_z":21.0795,
+        "Mpl_Rd_z":36.66
     },
     {
         "Section":"UPE360",
@@ -384,10 +384,10 @@
         "ym":6.12,
         "Npl_Rd":1830.65,
         "Vpl_Rd_z":618.689,
-        "Mel_Rd_y":19.364,
-        "Mpl_Rd_y":23.077,
-        "Mel_Rd_z":2.4675,
-        "Mpl_Rd_z":4.183
+        "Mel_Rd_y":193.64,
+        "Mpl_Rd_y":230.77,
+        "Mel_Rd_z":24.675,
+        "Mpl_Rd_z":41.83
     },
     {
         "Section":"UPE400",
@@ -414,9 +414,9 @@
         "ym":6.06,
         "Npl_Rd":2159.65,
         "Vpl_Rd_z":762.507,
-        "Mel_Rd_y":24.675,
-        "Mpl_Rd_y":29.61,
-        "Mel_Rd_z":2.8905,
-        "Mpl_Rd_z":4.4885
+        "Mel_Rd_y":246.75,
+        "Mpl_Rd_y":296.1,
+        "Mel_Rd_z":28.905,
+        "Mpl_Rd_z":44.885
     }
 ]

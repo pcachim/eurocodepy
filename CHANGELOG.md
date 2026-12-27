@@ -18,6 +18,16 @@ GNU Lesser General Public License v3.0 or later.
 - **`ec1.bridge_climate`**: the wind and the temperature on the deck of a road bridge: the height of the reference area of the wind (EN 1991-1-4 8.3.1, Table 8.1, with or without traffic), the forces per metre in x, y and z (8.3.2 to 8.3.4), the uniform temperature of the types of deck and the linear difference (EN 1991-1-5 6.1.3 and 6.1.4.1, approach 1, ksur of Table 6.2) with the Portuguese annex. In `bridge_combos` the wind that goes with traffic has psi0 0.6 (the Portuguese annex does not limit it to F*W).
 - **`ec1.bridge_combos`**: the combinations of the actions of a road bridge, EN 1990 annex A2 (persistent situations; ULS sets A, B and C, SLS characteristic, frequent and quasi-permanent), from actions with exclusive alternatives (traffic groups gr1a to gr5, a maximum and a minimum of the permanent actions, the directions of wind and temperature). Each action with several alternatives is one envelope, and each combination a sum of envelopes, instead of the product of the alternatives; the rules of A2.2.2 (gr1b alone with traffic, no wind with gr2, gr3 and gr4, the reduced wind with traffic, no wind with temperature) decide what is not combined. Values in `data/bridge_factors.json` (Tables A2.1 and A2.4 and the Portuguese National Annex: 6.10 only, no infrequent combination). Not made: rail, footbridges, accidental, seismic and execution situations.
 
+### Fixed
+- **Moments of the steel sections added in 2027.1.6** (IPN, HL, HD, HP, UPE, UPN, U, the other IPE and HE, GB, US, RU and JP: 828 sections): `Mel_Rd` and `Mpl_Rd` were ten times too small; they are in kN·m now, as the I table. Reported by Mikhail Nezhinsky (#6), like the next two.
+- **Shear resistance of the hollow sections** (SHS, RHS and CHS: 410 sections): `Vpl_Rd` lacked the 1/√3 of EN 1993-1-1 (6.18) and was 73 % too large.
+- **Material grades**: `ftk` of B500A, B700A, B700B, B700C and B450B; `fpk` of Y1670S7_15_2 (and its `fp0_1k`, 1470), Y1860S3_6_5a, Y1860S3_7_5a, Y1960S3_4_8 and Y2160S7_6_85; `d` of Y1770C6_0 and Y1860S7_16_0a; stiffness, strength or density of C30 and D40 (EN 338), and of GL22h, GL24h, GL32h, GL20c and GL28c (EN 14080).
+- **`ec3.ProfileI` with `UserDefined=True`** stopped with an `AttributeError`, and its `Iy`, `Iz`, `Wpl` and shear resistances were wrong. The resistances follow the `fyd` given.
+- **`ProfileI.update_strength`** divided by `gamma_M0` again at each call; `fyd` is now the design strength, `fyd / gamma_M0`.
+- **`kdef` of plywood (EN 636-3), 2004 edition**: 0.8, 1.0 and 2.5 (EN 1995-1-1 Table 3.2), not those of solid timber.
+- **C5x6.7 (US)**: the catalogue gives the properties of a flange of 47 mm, and the section has 1.75 in (44.5 mm). `I` and `Wel` are those of the American table; `Wpl`, `IT`, `Iw`, `ys` and `ym` are estimated from the catalogue's and the geometry.
+- **Labels and small data**: the prestressing wires are of EN 10138-2 and the strands of EN 10138-3 (they were exchanged); the names of the bars D10, D12, D16 and D18; the area of `Mesh_30_30`.
+
 ## 2027.1.6 — 2026-12-19
 ### Added
 - **`ec3.bolts`**: resistance of one bolt to EN 1993-1-8, 2005 and 2024: shear, bearing, tension, punching, shear with tension, preload, slip, long joints, packings and spacing limits.

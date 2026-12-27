@@ -373,42 +373,37 @@ class ProfileI(SteelSection):
             self._initialize_user_defined_properties()
 
     def _initialize_user_defined_properties(self) -> None:
-        """Initialize properties for user-defined sections."""
-        self.A = self.tf * self.b * 2 + (self.h - 2 * self.tf) * self.tw
+        """Initialize properties for user-defined sections (three plates, no fillets)."""
+        hw = self.h - 2.0 * self.tf
+        self.A = self.tf * self.b * 2 + hw * self.tw
         self.Av_z = self.tw * self.h
         self.Av_y = 2.0 * self.tf * self.b
-        self.Iy = (self.b * self.h**3 - (self.tw * (self.h - 2 * self.tf)**3)) / 12.0
+        self.Iy = (self.b * self.h**3 - (self.b - self.tw) * hw**3) / 12.0
         self.Wel_y = self.Iy / (self.h / 2.0)
-        self.Wpl_y = self.Iy / (self.h / 2.0)
+        self.Wpl_y = self.b * self.tf * (self.h - self.tf) + self.tw * hw**2 / 4.0
         self.iy = np.sqrt(self.Iy / self.A)
-        self.Iz = (
-            (self.h * self.b**3) / 12.0 -
-            (self.tf * (self.b - 2 * self.tw)**3) / 12.0)
+        self.Iz = (2.0 * self.tf * self.b**3 + hw * self.tw**3) / 12.0
         self.Wel_z = self.Iz / (self.b / 2.0)
-        self.Wpl_z = self.Iz / (self.b / 2.0)
+        self.Wpl_z = self.tf * self.b**2 / 2.0 + hw * self.tw**2 / 4.0
         self.iz = np.sqrt(self.Iz / self.A)
-        self.IT = (
-            (2.0 * self.hf**3 * self.b +
-            self.tw**3 * (self.h - 2.0 * self.hf)) / 3.0
-            )
+        self.IT = (2.0 * self.b * self.tf**3 + hw * self.tw**3) / 3.0
         self.WT = 0.0
-        self.Iw = (
-            self.h**2 / 2.0 *
-            (self.b**3 * self.tf / 12.0))
+        self.Iw = self.Iz * (self.h - self.tf)**2 / 4.0
         self.Ww = 0.0
-        self.Npl_Rd = self.A * 235.0 * 0.1
-        self.Vpl_Rd_z = self.Av_z * 235.0 * 0.1
-        self.Vpl_Rd_y = self.Av_y * 235.0 * 0.1
-        self.Mel_Rd_y = self.Wel_y * 235.0 * 1.0e-3
-        self.Mpl_Rd_y = self.Wpl_y * 235.0 * 1.0e-3
-        self.Mel_Rd_z = self.Wel_z * 235.0 * 1.0e-3
-        self.Mpl_Rd_z = self.Wpl_z * 235.0 * 1.0e-3
+        # fyd in MPa, sections in cm: kN and kN.m. Shear: EN 1993-1-1 (6.18)
+        self.Npl_Rd = self.A * self.fyd * 0.1
+        self.Vpl_Rd_z = self.Av_z * self.fyd / np.sqrt(3.0) * 0.1
+        self.Vpl_Rd_y = self.Av_y * self.fyd / np.sqrt(3.0) * 0.1
+        self.Mel_Rd_y = self.Wel_y * self.fyd * 1.0e-3
+        self.Mpl_Rd_y = self.Wpl_y * self.fyd * 1.0e-3
+        self.Mel_Rd_z = self.Wel_z * self.fyd * 1.0e-3
+        self.Mpl_Rd_z = self.Wpl_z * self.fyd * 1.0e-3
 
     def update_strength(self, fyd: float, gamma_M0: float = 1.0) -> None:  # noqa: D417, N803
         """Update the design strength based on a new yield strength.
 
         Args:
-            fyd (float): New design yield strength (MPa).
+            fyd (float): New yield strength (MPa), divided here by ``gamma_M0``.
             gamma_M0 (float, optional): Partial safety factor for material strength. Defaults to 1.0.
 
         """
@@ -420,7 +415,8 @@ class ProfileI(SteelSection):
         self.Mpl_Rd_z *= conversion_factor
         self.Vpl_Rd_y *= conversion_factor
         self.Vpl_Rd_z *= conversion_factor
-        self.fyd = fyd
+        # the strength the resistances now have, so that a second call starts from it
+        self.fyd = fyd / gamma_M0
 
     def __str__(self) -> str:
         return (
