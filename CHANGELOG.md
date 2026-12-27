@@ -3,7 +3,7 @@
 Versions up to 2026.7.28 are MIT-licensed; from 2027.0.0 on the package is licensed under the
 GNU Lesser General Public License v3.0 or later.
 
-## Unreleased
+## 2027.1.7 — 2026-12-27
 ### Added
 - **An annex that keeps the recommended values says so** (`"recommended": true` in its edition): Portugal for EN 1994-1-1:2004, EN 1993-1-2 and EN 1995-1-2 (edition `fire`).
 - **The Portuguese annex of EN 1995-1-1:2004** (NP EN 1995-1-1:2022): `load_duration` (the imposed loads of the roofs of category H are of short duration) and `vibration` (`a` = 1.3 mm/kN).
